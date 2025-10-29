@@ -18,11 +18,13 @@ public class RankDisplayManager : MonoBehaviour
 
     [Header("Rank Sprites (Size 4 required)")]
     // 랭크 등급별 스프라이트 배열입니다. (Inspector에서 순서대로 연결)
-    // 0: 1등 (1st Image)
-    // 1: 2등 (2nd Image)
-    // 2: 3등 (3rd Image)
-    // 3: 기타 (Bronze Image)
-    public Sprite[] rankSprites = new Sprite[4];
+    // Element 0: Bronze (가장 낮은 등급)
+    // Element 1: Silver
+    // Element 2: Gold
+    // Element 3: Platinum
+    // Element 4: Diamond
+    // Element 5: Master (가장 높은 등급)
+    public Sprite[] rankSprites = new Sprite[6];
 
     // 현재 로그인된 학생 ID 및 Firestore 인스턴스
     private string currentStudentId;
@@ -50,8 +52,8 @@ public class RankDisplayManager : MonoBehaviour
             Debug.LogError("[RankDisplayManager] Rank Image UI 컴포넌트가 연결되지 않았습니다.");
             return;
         }
-
-        if (rankSprites.Length < 4)
+        //배열크기 바뀌면 수정필요
+        if (rankSprites.Length < 6)
         {
             Debug.LogError("[RankDisplayManager] Rank Sprites 배열 크기가 4보다 작습니다. 등급별 스프라이트를 모두 연결해주세요.");
             return;
@@ -61,9 +63,6 @@ public class RankDisplayManager : MonoBehaviour
         FetchAndDisplayRank();
     }
 
-    /// <summary>
-    /// Firestore에서 랭킹을 가져와 현재 플레이어의 등수를 찾고 등급 이미지를 표시합니다.
-    /// </summary>
     public async void FetchAndDisplayRank()
     {
         Debug.Log("[RankDisplayManager] Firebase 랭킹 조회 시작...");
@@ -117,36 +116,49 @@ public class RankDisplayManager : MonoBehaviour
             Debug.LogError($"[RankDisplayManager] 랭킹 조회 중 오류 발생: {e.Message}");
         }
     }
-
-    /// <summary>
-    /// 등수를 바탕으로 적절한 등급 스프라이트를 할당합니다.
-    /// </summary>
-    /// <param name="rank">현재 플레이어의 등수 (1부터 시작)</param>
     private void DisplayRankImage(int rank)
     {
-        Sprite targetSprite = null;
+        // 랭크 등급 기준 설정 (총 6개 티어: Bronze, Silver, Gold, Platinum, Diamond, Master)
+        // 랭크가 낮을수록 인덱스가 높습니다.
+        int tierIndex = 0; // 기본은 Bronze (Element 0)
+        string tierName = "Bronze";
 
-        if (rank == 1)
+        if (rank == 1) // 1등
         {
-            // 1등: 1st 이미지 (배열 인덱스 0)
-            targetSprite = rankSprites[0];
+            tierIndex = 5; // Master (Element 5)
+            tierName = "Master";
         }
-        else if (rank == 2)
+        else if (rank <= 3) // 2등 ~ 3등
         {
-            // 2등: 2st 이미지 (배열 인덱스 1)
-            targetSprite = rankSprites[1];
+            tierIndex = 4; // Diamond (Element 4)
+            tierName = "Diamond";
         }
-        else if (rank == 3)
+        else if (rank <= 10) // 4등 ~ 10등
         {
-            // 3등: 3st 이미지 (배열 인덱스 2)
-            targetSprite = rankSprites[2];
+            tierIndex = 3; // Platinum (Element 3)
+            tierName = "Platinum";
+        }
+        else if (rank <= 20) // 11등 ~ 20등
+        {
+            tierIndex = 2; // Gold (Element 2)
+            tierName = "Gold";
+        }
+        else if (rank <= 50) // 21등 ~ 50등
+        {
+            tierIndex = 1; // Silver (Element 1)
+            tierName = "Silver";
         }
         else
         {
-            // 4등 이하 또는 랭킹 기록 없음: 브론즈 이미지 (배열 인덱스 3)
-            // 나중에 실버, 골드 등으로 확장할 때 이 부분을 수정합니다.
-            targetSprite = rankSprites[3];
+            // 51등 이하 또는 기록 없음 (int.MaxValue로 넘어온 경우)
+            tierIndex = 0; // Bronze (Element 0)
+            tierName = "Bronze";
         }
+
+        Debug.Log($"[RankDisplayManager] Assigned Tier: {tierName} (Rank: {rank})");
+
+        // 스프라이트 할당
+        Sprite targetSprite = rankSprites[tierIndex];
 
         if (targetSprite != null && rankImage != null)
         {
@@ -155,24 +167,8 @@ public class RankDisplayManager : MonoBehaviour
         }
         else
         {
-            // 스프라이트 할당에 문제가 있거나, 랭킹 정보가 없어서 이미지를 숨기는 경우
             rankImage.gameObject.SetActive(false);
+            Debug.LogError($"[RankDisplayManager] Failed to set tier sprite. Tier Index: {tierIndex}");
         }
-    }
-
-    /// <summary>
-    /// (선택 사항) 나중에 실버, 골드 등 더 많은 티어로 확장할 때 사용할 수 있는 유틸리티 함수입니다.
-    /// 현재는 rank <= 3, 그 외로 단순 분류합니다.
-    /// </summary>
-    private string GetTierName(int rank)
-    {
-        if (rank == 1) return "1st";
-        if (rank == 2) return "2nd";
-        if (rank == 3) return "3rd";
-
-        // 향후 확장 계획
-        // if (rank <= 10) return "Gold";
-        // if (rank <= 50) return "Silver";
-        return "Bronze"; // 현재는 4등 이하 모두 Bronze
     }
 }

@@ -93,11 +93,11 @@ public class Move : MonoBehaviour
 {
     private static readonly float INITIAL_SPEED = 3f;
     // UI를 활성화할 속도 기준 (4f부터 시작)
-    private static readonly float ACTIVATION_SPEED = 4f;
+    private static readonly float ACTIVATION_SPEED = 10f;
 
     // --- 색상 변경 관련 상수 및 변수 ---
     // 속도 단계가 이 값(2f) 증가할 때마다 색상이 변경됩니다.
-    private static readonly float COLOR_CHANGE_STEP = 2f;
+    private static readonly float COLOR_CHANGE_STEP = 5f;
 
     // 속도 단계별로 적용할 색상 배열 (원하는 색상으로 변경 가능)
     private static readonly Color[] SPEED_COLORS = new Color[]

@@ -1,0 +1,2340 @@
+fileFormatVersion: 2
+guid: 5c1d56d2261c074458b0740e18600e81
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1341891074835761804
+    second: tierpyo_0
+  - first:
+      213: -3320261335603671559
+    second: tierpyo_1
+  - first:
+      213: -212156684236032143
+    second: tierpyo_2
+  - first:
+      213: 3274112384920498822
+    second: tierpyo_3
+  - first:
+      213: 3521491146149883910
+    second: tierpyo_4
+  - first:
+      213: -1155048356197214223
+    second: tierpyo_5
+  - first:
+      213: -8081884101701876627
+    second: tierpyo_6
+  - first:
+      213: -5384447128053408026
+    second: tierpyo_7
+  - first:
+      213: 3230939888958395631
+    second: tierpyo_8
+  - first:
+      213: -1826850714191322463
+    second: tierpyo_9
+  - first:
+      213: -1163731281876659978
+    second: tierpyo_10
+  - first:
+      213: -1973714272232657502
+    second: tierpyo_11
+  - first:
+      213: -3373940752887588179
+    second: tierpyo_12
+  - first:
+      213: -383421981900825013
+    second: tierpyo_13
+  - first:
+      213: 8258691599353770052
+    second: tierpyo_14
+  - first:
+      213: -2918661528482339670
+    second: tierpyo_15
+  - first:
+      213: -3990023670225697167
+    second: tierpyo_16
+  - first:
+      213: -7428125681587668327
+    second: tierpyo_17
+  - first:
+      213: 7943924554223997
+    second: tierpyo_18
+  - first:
+      213: 8354098948538211112
+    second: tierpyo_19
+  - first:
+      213: -5860609612011232851
+    second: tierpyo_20
+  - first:
+      213: -2027781461022260262
+    second: tierpyo_21
+  - first:
+      213: 4377045987587428645
+    second: tierpyo_22
+  - first:
+      213: 1378982865641064606
+    second: tierpyo_23
+  - first:
+      213: 4339257634693816912
+    second: tierpyo_24
+  - first:
+      213: 5532198967333768267
+    second: tierpyo_25
+  - first:
+      213: 3022550863883833559
+    second: tierpyo_26
+  - first:
+      213: 1839962267696393495
+    second: tierpyo_27
+  - first:
+      213: -530294919440643717
+    second: tierpyo_28
+  - first:
+      213: -2832889807304431878
+    second: tierpyo_29
+  - first:
+      213: -6724435606348904950
+    second: tierpyo_30
+  - first:
+      213: -1197834359236419823
+    second: tierpyo_31
+  - first:
+      213: -1010481267561279770
+    second: tierpyo_32
+  - first:
+      213: 6733200736256810234
+    second: tierpyo_33
+  - first:
+      213: 8421122739506695044
+    second: tierpyo_34
+  - first:
+      213: -8854216835033499514
+    second: tierpyo_35
+  - first:
+      213: -2663031400277195476
+    second: tierpyo_36
+  - first:
+      213: 5624687554614629555
+    second: tierpyo_37
+  - first:
+      213: -7594052910142409360
+    second: tierpyo_38
+  - first:
+      213: 8465313089042380742
+    second: tierpyo_39
+  - first:
+      213: 5692521969547675555
+    second: tierpyo_40
+  - first:
+      213: -1296988079783117143
+    second: tierpyo_41
+  - first:
+      213: -6245593366401746969
+    second: tierpyo_42
+  - first:
+      213: 2071099165579600806
+    second: tierpyo_43
+  - first:
+      213: 8869514414114797975
+    second: tierpyo_44
+  - first:
+      213: 2053150744633483619
+    second: tierpyo_45
+  - first:
+      213: -6365337399325653129
+    second: tierpyo_46
+  - first:
+      213: 6506663155009069390
+    second: tierpyo_47
+  - first:
+      213: 1492948773452320437
+    second: tierpyo_48
+  - first:
+      213: 7611681592232550781
+    second: tierpyo_49
+  - first:
+      213: 8682835387838367985
+    second: tierpyo_50
+  - first:
+      213: 2613263071284527199
+    second: tierpyo_51
+  - first:
+      213: 7257434992622685498
+    second: tierpyo_52
+  - first:
+      213: 4039956762027906613
+    second: tierpyo_53
+  - first:
+      213: -6095001912884157181
+    second: tierpyo_54
+  - first:
+      213: -1614461978912192080
+    second: tierpyo_55
+  - first:
+      213: -874378425393217218
+    second: tierpyo_56
+  - first:
+      213: 455378565983109617
+    second: tierpyo_57
+  - first:
+      213: 1350166556263364277
+    second: tierpyo_58
+  - first:
+      213: 6865969591405315584
+    second: tierpyo_59
+  - first:
+      213: -5344034369785912688
+    second: tierpyo_60
+  - first:
+      213: 3791743610477451464
+    second: tierpyo_61
+  - first:
+      213: -998137926912812510
+    second: tierpyo_62
+  - first:
+      213: -3685617777484122619
+    second: tierpyo_63
+  - first:
+      213: -492187095292780169
+    second: tierpyo_64
+  - first:
+      213: -5171558730225897385
+    second: tierpyo_65
+  - first:
+      213: 8883875650331659870
+    second: tierpyo_66
+  - first:
+      213: 8337035644664239203
+    second: tierpyo_67
+  - first:
+      213: 2182165369921848972
+    second: tierpyo_68
+  - first:
+      213: 3545321144370607277
+    second: tierpyo_69
+  - first:
+      213: -3605139317320350381
+    second: tierpyo_70
+  - first:
+      213: 1416149432868800707
+    second: tierpyo_71
+  - first:
+      213: 4302668935763963178
+    second: tierpyo_72
+  - first:
+      213: -3808068650901795356
+    second: tierpyo_73
+  - first:
+      213: 52022811229957835
+    second: tierpyo_74
+  - first:
+      213: -3907878909509093406
+    second: tierpyo_75
+  - first:
+      213: 2246768088236383113
+    second: tierpyo_76
+  - first:
+      213: -2424678918347720821
+    second: tierpyo_77
+  - first:
+      213: -3208066473345775795
+    second: tierpyo_78
+  - first:
+      213: -658871750700573514
+    second: tierpyo_79
+  - first:
+      213: -943426003578423110
+    second: tierpyo_80
+  - first:
+      213: -4537042815472998765
+    second: tierpyo_81
+  - first:
+      213: -6629865944827675287
+    second: tierpyo_82
+  - first:
+      213: -6830387966957180887
+    second: tierpyo_83
+  - first:
+      213: 7894950493158126866
+    second: tierpyo_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tierpyo_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 836
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a4adaa2da5f9210800000000000000
+      internalID: 1341891074835761804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_1
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 928
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd01e128ef0ce1d0800000000000000
+      internalID: -3320261335603671559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 835
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177f267ae944e0df0800000000000000
+      internalID: -212156684236032143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_3
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 834
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682b4e9fddbff6d20800000000000000
+      internalID: 3274112384920498822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 834
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60072fd2a89ded030800000000000000
+      internalID: 3521491146149883910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_5
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 807
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f75776c3a178ffe0800000000000000
+      internalID: -1155048356197214223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_6
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 806
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64ce2aaa3167df80800000000000000
+      internalID: -8081884101701876627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_7
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 806
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee11847dd99645b0800000000000000
+      internalID: -5384447128053408026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_8
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 805
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe45104f5ba96dc20800000000000000
+      internalID: 3230939888958395631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_9
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 806
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a225fa54f8b5a6e0800000000000000
+      internalID: -1826850714191322463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_10
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 807
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f05bb9909899dfe0800000000000000
+      internalID: -1163731281876659978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_11
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 680
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad247b9355fb94e0800000000000000
+      internalID: -1973714272232657502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_12
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 772
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daadbead2ca5d21d0800000000000000
+      internalID: -3373940752887588179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_13
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 679
+        width: 53
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e99b92dbfcdaaf0800000000000000
+      internalID: -383421981900825013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_14
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 679
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440fbf0d044cc9270800000000000000
+      internalID: 8258691599353770052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_15
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 678
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa42637bdc4de77d0800000000000000
+      internalID: -2918661528482339670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_16
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 670
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1760ccaac9690a8c0800000000000000
+      internalID: -3990023670225697167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_17
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 678
+        width: 54
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ab20a6c0ff9e890800000000000000
+      internalID: -7428125681587668327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_18
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 679
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d715d2115f83c1000800000000000000
+      internalID: 7943924554223997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_19
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 678
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b95165bb8bfe370800000000000000
+      internalID: 8354098948538211112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_20
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 651
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1a4d4db9eeaaea0800000000000000
+      internalID: -5860609612011232851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_21
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 651
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad345ad318fdbd3e0800000000000000
+      internalID: -2027781461022260262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_22
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 650
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52192b792246ebc30800000000000000
+      internalID: 4377045987587428645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_23
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 651
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98c2e13c91232310800000000000000
+      internalID: 1378982865641064606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_24
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 651
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 052a3d014d3283c30800000000000000
+      internalID: 4339257634693816912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_25
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 651
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c46b266a156cc40800000000000000
+      internalID: 5532198967333768267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_26
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 650
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0985d1ff142f920800000000000000
+      internalID: 3022550863883833559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_27
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 525
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d6a261febd88910800000000000000
+      internalID: 1839962267696393495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_28
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 617
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79cb84949304a8f0800000000000000
+      internalID: -530294919440643717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_29
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 524
+        width: 55
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af66bc3cabd8fa8d0800000000000000
+      internalID: -2832889807304431878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_30
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 552
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06c59091710ea2a0800000000000000
+      internalID: -6724435606348904950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_31
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 524
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f94f52fff606fe0800000000000000
+      internalID: -1197834359236419823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_32
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 522
+        width: 54
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eec2d214ac0af1f0800000000000000
+      internalID: -1010481267561279770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_33
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 558
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc5cf54562217d50800000000000000
+      internalID: 6733200736256810234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_34
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 544
+        width: 68
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bc24ab386ddd470800000000000000
+      internalID: 8421122739506695044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_35
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 497
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6887b8f33b08f1580800000000000000
+      internalID: -8854216835033499514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_36
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 497
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2544c00d030b0bd0800000000000000
+      internalID: -2663031400277195476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_37
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 495
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b49d51b787ee0e40800000000000000
+      internalID: 5624687554614629555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_38
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 497
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075b07dfc118c9690800000000000000
+      internalID: -7594052910142409360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_39
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 515
+        width: 58
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7f5d04765da7570800000000000000
+      internalID: 8465313089042380742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_40
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 496
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a70ffe2296effe40800000000000000
+      internalID: 5692521969547675555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_41
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 497
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae7c92963c200ee0800000000000000
+      internalID: -1296988079783117143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_42
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 497
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e776108ce13359a0800000000000000
+      internalID: -6245593366401746969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_43
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 497
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3eafac7b50ebc10800000000000000
+      internalID: 2071099165579600806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_44
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 370
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799f48fed58d61b70800000000000000
+      internalID: 8869514414114797975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_45
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 462
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361253469b14e7c10800000000000000
+      internalID: 2053150744633483619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_46
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 378
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7778fad3c57c9a7a0800000000000000
+      internalID: -6365337399325653129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_47
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 378
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41207b6aaf4c4a50800000000000000
+      internalID: 6506663155009069390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_48
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 406
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be0b7ddff408b410800000000000000
+      internalID: 1492948773452320437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_49
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 378
+        width: 53
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71a668641022a960800000000000000
+      internalID: 7611681592232550781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_50
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 376
+        width: 54
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f80c4718c0af7870800000000000000
+      internalID: 8682835387838367985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_51
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 412
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f508f8ceaec244420800000000000000
+      internalID: 2613263071284527199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_52
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 398
+        width: 68
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3dc3cb9ca697b460800000000000000
+      internalID: 7257434992622685498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_53
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 369
+        width: 58
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5365c9c354fc01830800000000000000
+      internalID: 4039956762027906613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_54
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 341
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305a63d8d043a6ba0800000000000000
+      internalID: -6095001912884157181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_55
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 341
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9809b42674899e0800000000000000
+      internalID: -1614461978912192080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_56
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 341
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e310c2b64759dd3f0800000000000000
+      internalID: -874378425393217218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_57
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 340
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f100cf9464d15600800000000000000
+      internalID: 455378565983109617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_58
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 215
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6b0b55451ccb210800000000000000
+      internalID: 1350166556263364277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_59
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 307
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006095647f2d84f50800000000000000
+      internalID: 6865969591405315584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_60
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 223
+        width: 53
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092ae69fd0d26d5b0800000000000000
+      internalID: -5344034369785912688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_61
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 223
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c89dd569bafe9430800000000000000
+      internalID: 3791743610477451464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_62
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 251
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a548508d6e522f0800000000000000
+      internalID: -998137926912812510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_63
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 221
+        width: 54
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506b13b982e0adcc0800000000000000
+      internalID: -3685617777484122619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_64
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 221
+        width: 54
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771ea0ec1766b29f0800000000000000
+      internalID: -492187095292780169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_65
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 257
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750b0d52cbeea38b0800000000000000
+      internalID: -5171558730225897385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_66
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 243
+        width: 68
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ec2cec5ddd94b70800000000000000
+      internalID: 8883875650331659870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_67
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 214
+        width: 58
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3645bff4fb913b370800000000000000
+      internalID: 8337035644664239203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_68
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 186
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86c953a7db984e10800000000000000
+      internalID: 2182165369921848972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_69
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 186
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da434e00cc2833130800000000000000
+      internalID: 3545321144370607277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_70
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 186
+        width: 6
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355835944e8f7fdc0800000000000000
+      internalID: -3605139317320350381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_71
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 185
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c80407f76c27a310800000000000000
+      internalID: 1416149432868800707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_72
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 185
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2da15eb99626bb30800000000000000
+      internalID: 4302668935763963178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_73
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 186
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed82beecb5072bc0800000000000000
+      internalID: -3808068650901795356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_74
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 60
+        width: 133
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce249f9872d8b000800000000000000
+      internalID: 52022811229957835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_75
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 152
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7387d26dc64c9c0800000000000000
+      internalID: -3907878909509093406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_76
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 67
+        width: 54
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b53002caf1e2f10800000000000000
+      internalID: 2246768088236383113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_77
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 69
+        width: 34
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b877189ce5fc95ed0800000000000000
+      internalID: -2424678918347720821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_78
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 97
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4782602a88aa73d0800000000000000
+      internalID: -3208066473345775795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_79
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 31
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bcd3f232a73bd6f0800000000000000
+      internalID: -658871750700573514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_80
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 31
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab877d85c0748e2f0800000000000000
+      internalID: -943426003578423110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_81
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 31
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3966efcf89f2901c0800000000000000
+      internalID: -4537042815472998765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_82
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 31
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d361abc0cfdf3a0800000000000000
+      internalID: -6629865944827675287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_83
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 31
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9282a6f35569531a0800000000000000
+      internalID: -6830387966957180887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tierpyo_84
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 30
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2153cffe4af709d60800000000000000
+      internalID: 7894950493158126866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tierpyo_0: 1341891074835761804
+      tierpyo_1: -3320261335603671559
+      tierpyo_10: -1163731281876659978
+      tierpyo_11: -1973714272232657502
+      tierpyo_12: -3373940752887588179
+      tierpyo_13: -383421981900825013
+      tierpyo_14: 8258691599353770052
+      tierpyo_15: -2918661528482339670
+      tierpyo_16: -3990023670225697167
+      tierpyo_17: -7428125681587668327
+      tierpyo_18: 7943924554223997
+      tierpyo_19: 8354098948538211112
+      tierpyo_2: -212156684236032143
+      tierpyo_20: -5860609612011232851
+      tierpyo_21: -2027781461022260262
+      tierpyo_22: 4377045987587428645
+      tierpyo_23: 1378982865641064606
+      tierpyo_24: 4339257634693816912
+      tierpyo_25: 5532198967333768267
+      tierpyo_26: 3022550863883833559
+      tierpyo_27: 1839962267696393495
+      tierpyo_28: -530294919440643717
+      tierpyo_29: -2832889807304431878
+      tierpyo_3: 3274112384920498822
+      tierpyo_30: -6724435606348904950
+      tierpyo_31: -1197834359236419823
+      tierpyo_32: -1010481267561279770
+      tierpyo_33: 6733200736256810234
+      tierpyo_34: 8421122739506695044
+      tierpyo_35: -8854216835033499514
+      tierpyo_36: -2663031400277195476
+      tierpyo_37: 5624687554614629555
+      tierpyo_38: -7594052910142409360
+      tierpyo_39: 8465313089042380742
+      tierpyo_4: 3521491146149883910
+      tierpyo_40: 5692521969547675555
+      tierpyo_41: -1296988079783117143
+      tierpyo_42: -6245593366401746969
+      tierpyo_43: 2071099165579600806
+      tierpyo_44: 8869514414114797975
+      tierpyo_45: 2053150744633483619
+      tierpyo_46: -6365337399325653129
+      tierpyo_47: 6506663155009069390
+      tierpyo_48: 1492948773452320437
+      tierpyo_49: 7611681592232550781
+      tierpyo_5: -1155048356197214223
+      tierpyo_50: 8682835387838367985
+      tierpyo_51: 2613263071284527199
+      tierpyo_52: 7257434992622685498
+      tierpyo_53: 4039956762027906613
+      tierpyo_54: -6095001912884157181
+      tierpyo_55: -1614461978912192080
+      tierpyo_56: -874378425393217218
+      tierpyo_57: 455378565983109617
+      tierpyo_58: 1350166556263364277
+      tierpyo_59: 6865969591405315584
+      tierpyo_6: -8081884101701876627
+      tierpyo_60: -5344034369785912688
+      tierpyo_61: 3791743610477451464
+      tierpyo_62: -998137926912812510
+      tierpyo_63: -3685617777484122619
+      tierpyo_64: -492187095292780169
+      tierpyo_65: -5171558730225897385
+      tierpyo_66: 8883875650331659870
+      tierpyo_67: 8337035644664239203
+      tierpyo_68: 2182165369921848972
+      tierpyo_69: 3545321144370607277
+      tierpyo_7: -5384447128053408026
+      tierpyo_70: -3605139317320350381
+      tierpyo_71: 1416149432868800707
+      tierpyo_72: 4302668935763963178
+      tierpyo_73: -3808068650901795356
+      tierpyo_74: 52022811229957835
+      tierpyo_75: -3907878909509093406
+      tierpyo_76: 2246768088236383113
+      tierpyo_77: -2424678918347720821
+      tierpyo_78: -3208066473345775795
+      tierpyo_79: -658871750700573514
+      tierpyo_8: 3230939888958395631
+      tierpyo_80: -943426003578423110
+      tierpyo_81: -4537042815472998765
+      tierpyo_82: -6629865944827675287
+      tierpyo_83: -6830387966957180887
+      tierpyo_84: 7894950493158126866
+      tierpyo_9: -1826850714191322463
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
