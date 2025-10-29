@@ -22,8 +22,8 @@ public class LobbyManager : MonoBehaviour
     public Transform mainCharacter;          // 로비 중앙에 배치할 캐릭터 오브젝트 (Inspector 연결 필요)
     public float moveSpeed = 250.0f;           // 캐릭터 이동 속도
     // 캐릭터가 이동할 X축 절대 최소/최대 좌표를 설정합니다.
-    public float minMoveX = 300f;          // X축 최소 좌표
-    public float maxMoveX = 2900f;            // X축 최대 좌표
+    public float minMoveX = -1500f;          // X축 최소 좌표
+    public float maxMoveX = 800f;            // X축 최대 좌표
 
     public float targetReachThreshold = 50f; // 목표 위치 도달 임계값
     public float minWaitTime = 2.0f;         // 이동 후 최소 대기 시간
