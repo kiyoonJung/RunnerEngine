@@ -881,11 +881,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 7cf8991c-71b5-4947-8238-8707c2f8d633
+  cloudProjectId: e6739673-982a-4fb6-b45c-9b81cd3869e7
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: test.6
-  organizationId: kenustn7421
+  projectName: turtle
+  organizationId: qhere90
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
