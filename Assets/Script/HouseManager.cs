@@ -13,12 +13,15 @@ public class HouseManager : MonoBehaviour
     // public InventoryManager inventoryManager; // Inspector 연결 대신 코드로 찾습니다.
     private InventoryManager inventoryManager;
 
+    // 아이템 ID와 실제 게임 오브젝트를 매핑할 내부 딕셔너리
+    private Dictionary<string, GameObject> houseDisplayItems = new Dictionary<string, GameObject>(); 
 
     [Header("Furniture References")]
     // 아이템 ID와 실제 게임 오브젝트를 연결하는 딕셔너리
-    // Key: InventoryManager에 저장된 아이템 ID (예: "warm_carpet")
-    // Value: 해당 아이템에 해당하는 게임 오브젝트
-    public GameObject warmCarpetObject; // 예시로 카펫 오브젝트를 노출
+    public GameObject warmCarpetObject; // 카펫 오브젝트
+    public GameObject trophy_1stObject; // 1등 트로피
+    public GameObject trophy_2ndObject; // 2등 트로피
+    public GameObject trophy_3rdObject; // 3등 트로피
 
     // 씬 로드 시 HouseManager가 인벤토리 상태를 확인하고 화면을 갱신하도록 보장합니다.
     private void Start()
@@ -34,8 +37,7 @@ public class HouseManager : MonoBehaviour
             return;
         }
 
-        // --- [핵심 수정 1] InventoryManager 싱글톤 인스턴스를 찾습니다. ---
-        // InventoryManager는 DontDestroyOnLoad로 유지되므로, 언제든 Instance로 접근 가능합니다.
+        // InventoryManager 싱글톤 인스턴스를 찾습니다.
         inventoryManager = InventoryManager.Instance;
 
         if (inventoryManager == null)
@@ -44,19 +46,20 @@ public class HouseManager : MonoBehaviour
             return;
         }
 
-        // --- [핵심 수정 2] 씬 로드 시 무조건 디스플레이를 업데이트합니다. ---
-        // InventoryManager의 데이터 로드가 HouseManager의 Start보다 늦을 수 있으므로, 
-        // UpdateHouseDisplay()는 IsItemOwned()를 통해 로컬 캐시를 확인합니다.
-        // HouseManager의 Start()는 씬 로드 시마다 호출되므로, 씬 복귀 시 상태가 갱신됩니다.
+        // 인스펙터에서 연결된 오브젝트들을 ID와 함께 딕셔너리에 추가합니다.
+        if (warmCarpetObject != null) houseDisplayItems.Add("warm_carpet", warmCarpetObject);
+        if (trophy_1stObject != null) houseDisplayItems.Add("trophy_1st", trophy_1stObject);
+        if (trophy_2ndObject != null) houseDisplayItems.Add("trophy_2nd", trophy_2ndObject);
+        if (trophy_3rdObject != null) houseDisplayItems.Add("trophy_3rd", trophy_3rdObject);
+
+        //씬 로드 시 디스플레이 업데이트
         UpdateHouseDisplay();
         Debug.Log("[HouseManager] 씬 로드 후 디스플레이 초기 갱신 완료.");
         // -----------------------------------------------------------------
     }
 
-    /// <summary>
     /// 인벤토리 데이터를 기반으로 집 내부의 가구 디스플레이를 갱신합니다.
     /// InventoryManager 또는 MailManager에서 아이템 획득 시 호출됩니다.
-    /// </summary>
     public void UpdateHouseDisplay()
     {
         // 씬 로드 시 inventoryManager 참조를 HouseManager.Start()에서 이미 설정했는지 확인합니다.
@@ -66,23 +69,27 @@ public class HouseManager : MonoBehaviour
             return;
         }
 
-        // 1. warm_carpet 확인
-        const string carpetItemId = "warm_carpet";
-
-        // InventoryManager의 로컬 캐시를 통해 소유 여부를 즉시 확인합니다.
-        bool isCarpetOwned = inventoryManager.IsItemOwned(carpetItemId);
-
-        if (warmCarpetObject != null)
+        // 1등, 2등, 3등 트로피 및 카펫을 포함한 모든 아이템을 반복문으로 처리합니다.
+        // 이 패턴은 아이템이 100개로 늘어나도 코드를 수정할 필요가 없습니다.
+        foreach (var item in houseDisplayItems)
         {
-            // 소유 상태에 따라 오브젝트 활성화/비활성화
-            warmCarpetObject.SetActive(isCarpetOwned);
-            Debug.Log($"[HouseManager] 카펫 상태 갱신: 소유={isCarpetOwned}");
-        }
-        else
-        {
-            Debug.LogWarning("[HouseManager] warmCarpetObject가 연결되지 않았습니다.");
-        }
+            string itemId = item.Key; // "warm_carpet", "trophy_1st" 등
+            GameObject displayObject = item.Value; // 연결된 게임 오브젝트
 
-        // TODO: 다른 가구 아이템들이 추가되면 여기에 같은 패턴으로 추가하세요.
+            if (displayObject != null)
+            {
+                // 인벤토리 상태 확인
+                bool isOwned = inventoryManager.IsItemOwned(itemId);
+
+                // 소유 상태에 따라 오브젝트 활성화/비활성화
+                displayObject.SetActive(isOwned);
+                // Debug.Log($"[HouseManager] 아이템 '{itemId}' 상태 갱신: 소유={isOwned}");
+            }
+            else
+            {
+                Debug.LogWarning($"[HouseManager] 아이템 ID '{itemId}'에 해당하는 GameObject가 딕셔너리에 연결되어 있지만, 오브젝트 필드가 null입니다. 인스펙터 연결을 확인하세요.");
+            }
+        }
     }
 }
+
