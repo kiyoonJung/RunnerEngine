@@ -64,7 +64,7 @@ public class RankingManager : MonoBehaviour
             QuerySnapshot snapshot = task.Result;
             Debug.Log($"불러온 rankings 문서 개수: {snapshot.Documents.Count()}개");
             // 1. 순위표 헤더 설정 (순위 / 유저 / 점수)
-            string rankingText = "---최고 랭킹 (Top 10)---\n\n";
+            string rankingText = "---최고 랭킹 (Top 10)---\n";
             rankingText += "순위 | 유저 이름 | 점수\n";
             rankingText += "----------------------\n"; // 가로 구분선
 

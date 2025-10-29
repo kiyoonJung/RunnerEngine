@@ -9,8 +9,10 @@ using Unity.Services.Core;
 public class LoginManager : MonoBehaviour
 {
     // Inspector에서 연결할 UI 컴포넌트
-    public TMP_InputField studentIdInput;
+    public TMP_InputField nicknameInput;
     public TextMeshProUGUI statusText;
+    private const int MIN_LENGTH = 2; // 닉네임 최소 길이
+    private const int MAX_LENGTH = 9; // 닉네임 최대 길이
 
     private FirebaseFirestore db;
 
@@ -31,42 +33,54 @@ public class LoginManager : MonoBehaviour
 
         // 초기 상태 메시지 설정
         statusText.text = "환영합니다!";
+        //엔터키 설정
+        nicknameInput.onSubmit.AddListener(OnNicknameSubmit);
     }
 
     // 로그인 버튼 클릭 시 호출될 메인 함수
     public void AttemptLogin()
     {
         // 입력된 닉네임 가져오기 및 공백 제거
-        string studentId = studentIdInput.text.Trim();
+        //string studentId = studentIdInput.text.Trim();
+        // 입력된 닉네임 가져오기 및 공백 제거
+        string nickname = nicknameInput.text.Trim();
 
-        if (string.IsNullOrEmpty(studentId))
+        if (string.IsNullOrEmpty(nickname))
         {
-            statusText.text = "학번을 입력해주세요!";
+            statusText.text = "닉네임을 입력해주세요!";
             return;
         }
 
-        // 학번이 유효한 형식인지 확인하는 로직 (선택 사항)
-        if (!int.TryParse(studentId, out _))
+
+        // 닉네임 길이 유효성 검사 (한글, 영어 모두 허용)
+        if (nickname.Length < MIN_LENGTH || nickname.Length > MAX_LENGTH)
         {
-            statusText.text = "유효한 숫자 형식의 학번을 입력하세요.";
-            return;
+            statusText.text = $"닉네임은 {MIN_LENGTH}자 이상 {MAX_LENGTH}자 이하로 설정해야 합니다.";
+            return; 
         }
 
         // 학번을 유저 고유 ID로 사용하여 Firestore에 기록합니다.
-        RegisterUser(studentId);
+        //RegisterUser(studentId);
+        RegisterUser(nickname);
+    }
+    //엔터키 입력 감지
+    private void OnNicknameSubmit(string text)
+    {
+        // Enter 키를 누른 후 바로 로그인 시도
+        AttemptLogin();
     }
 
-    private void RegisterUser(string studentId)
+    private void RegisterUser(string nickname)
     {
         statusText.text = "사용자 정보를 서버에 기록 중...";
 
         // 1. Firebase Firestore에 사용자 정보 저장 (새 문서 생성 또는 덮어쓰기)
         // 닉네임을 문서 ID로 사용하여 고유성을 확보합니다.
-        DocumentReference userDocRef = db.Collection("users").Document(studentId);
+        DocumentReference userDocRef = db.Collection("users").Document(nickname);
 
         Dictionary<string, object> userData = new Dictionary<string, object>
         {
-            { "student_Id", studentId },
+            { "nickname", nickname },
             { "best_score", 0 }, // 초기 점수 0으로 설정
             { "last_login", FieldValue.ServerTimestamp } // 로그인/업데이트 시각 기록
         };
@@ -83,14 +97,14 @@ public class LoginManager : MonoBehaviour
             else
             {
                 // 성공
-                Debug.Log($"Firebase에 사용자 '{studentId}' 정보 기록 성공.");
+                Debug.Log($"Firebase에 사용자 '{nickname}' 정보 기록 성공.");
 
                 // 2. 닉네임을 PlayerPrefs에 저장하여 게임 전체에서 참조 가능하게 함
-                PlayerPrefs.SetString("CurrentStudentId", studentId);
+                PlayerPrefs.SetString("CurrentStudentId", nickname);
                 PlayerPrefs.Save();
 
                 // 최종 성공 및 씬 전환
-                statusText.text = $"'{studentId}'님 환영합니다! 게임 시작 중...";
+                statusText.text = $"'{nickname}'님 환영합니다! 게임 시작 중...";
                 SceneManager.LoadScene("Lobby Scene"); // Lobby Scene 씬으로 이동
             }
         });

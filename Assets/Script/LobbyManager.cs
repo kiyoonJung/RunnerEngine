@@ -1,6 +1,9 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Firebase.Firestore;
+using Firebase.Extensions;
+using System.Text;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -11,6 +14,8 @@ public class LobbyManager : MonoBehaviour
     public EventManager eventManager;
     // 우편함 관리 스크립트를
     public MailManager mailManager;
+
+    private FirebaseFirestore db;
 
     // --- 캐릭터 움직임 관련 변수 ---
     [Header("Character Movement")]
@@ -31,6 +36,8 @@ public class LobbyManager : MonoBehaviour
 
     private bool isEventPanelOpen = false;   // 이벤트 패널 열림 상태 추적 변수 
     private bool isMailPanelOpen = false;    // 우편함 패널 열림 상태 추적 변수  
+
+
 
     void Start()
     {
@@ -134,7 +141,7 @@ public class LobbyManager : MonoBehaviour
         // ... (기존 DisplayProfile 로직 유지) ...
         if (profileNicknameText != null)
         {
-            profileNicknameText.text = "학번 : " + nickname;
+            profileNicknameText.text = nickname;
             Debug.Log($"로비 진입: 사용자 '{nickname}' 프로필 표시 완료.");
         }
         else
@@ -142,7 +149,7 @@ public class LobbyManager : MonoBehaviour
             Debug.LogError("프로필 닉네임 텍스트 컴포넌트(profileNicknameText)가 연결되지 않았습니다.");
         }
     }
-
+ 
     // 이벤트 버튼 클릭 로직 (토글)
     public void OpenEventPanel()
     {
