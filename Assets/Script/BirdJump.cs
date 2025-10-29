@@ -103,7 +103,7 @@ public class BirdJump : MonoBehaviour
     void Update()
     {
         // 1. 마우스 왼쪽 버튼 클릭 또는 터치 감지 (GetMouseButtonDown(0))
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
         {
             // 2. 현재 수직 속도를 초기화 (더 깔끔한 점프를 위해 권장)
             if (rb != null)
