@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="gcm_defaultSenderId" translatable="false">1024574262093</string>
+  <string name="google_storage_bucket" translatable="false">multigame6-7231e.firebasestorage.app</string>
+  <string name="project_id" translatable="false">multigame6-7231e</string>
+  <string name="google_api_key" translatable="false">AIzaSyBB4cy4uZxh1dggyjQjhkndGlXfFaguCF0</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBB4cy4uZxh1dggyjQjhkndGlXfFaguCF0</string>
+  <string name="google_app_id" translatable="false">1:1024574262093:android:827c5b94d0add5ca934504</string>
+</resources>
