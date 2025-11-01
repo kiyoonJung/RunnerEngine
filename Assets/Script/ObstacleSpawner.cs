@@ -5,24 +5,31 @@ using UnityEngine;
 public class ObstacleSpawner : MonoBehaviour
 {
     public GameObject[] obstaclePrefabs;
-    public Transform obstacleContainer; 
+    public Transform obstacleContainer;
     public float spawnInterval = 2f;
     public float spawnXPosition = 10f;
-    public float minY = -2.0f;
-    public float maxY = 3.4f;
-    public float maxPipeYDifference = 2.5f;
-    
-    [Tooltip("장애물이 생성된 후 몇 초 뒤에 파괴될지 설정")]
-    public float obstacleLifetime = 10.0f; 
 
-    private float lastPipeY = 0f; 
-    private bool wasLastSpawnPipe = false; 
+    [Header("Jellyfish & Other Obstacles Settings")] 
+    public float jellyfishMinY = -3.0f;
+    public float jellyfishMaxY = 5.0f;
+    public float minJellyfishYDifference = 3.0f;
+
+    [Tooltip("장애물이 생성된 후 몇 초 뒤에 파괴될지 설정")]
+    public float obstacleLifetime = 10.0f;
+
+
+
+    private float lastJellyfishY = 0f;
+    private bool hasSpawnedJellyfish = false; 
+
     private float timer = 0;
     private Transform playerTransform;
 
     void Start()
     {
-        lastPipeY = (minY + maxY) / 2;
+        lastJellyfishY = (jellyfishMinY + jellyfishMaxY) / 2;
+        hasSpawnedJellyfish = false;
+
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
         {
@@ -38,7 +45,7 @@ public class ObstacleSpawner : MonoBehaviour
         {
             int randomIndex = Random.Range(0, obstaclePrefabs.Length);
             GameObject prefabToSpawn = obstaclePrefabs[randomIndex];
-            
+
             GameObject newObstacle = Instantiate(prefabToSpawn, obstacleContainer);
 
             if (newObstacle.GetComponent<AmbushObstacle>() != null)
@@ -47,35 +54,43 @@ public class ObstacleSpawner : MonoBehaviour
                 {
                     newObstacle.transform.position = new Vector3(playerTransform.position.x, 0, 0);
                 }
-                wasLastSpawnPipe = false; 
             }
-            else if (prefabToSpawn.name.Contains("Pipe")) 
+            else if (prefabToSpawn.name.Contains("Jellyfish"))
             {
                 float randomY;
-                if (wasLastSpawnPipe)
+
+                if (!hasSpawnedJellyfish)
                 {
-                    float newMinY = Mathf.Max(minY, lastPipeY - maxPipeYDifference);
-                    float newMaxY = Mathf.Min(maxY, lastPipeY + maxPipeYDifference);
-                    randomY = Random.Range(newMinY, newMaxY);
+                    randomY = Random.Range(jellyfishMinY, jellyfishMaxY);
+                    hasSpawnedJellyfish = true; 
                 }
-                else 
+                else
                 {
-                    randomY = Random.Range(minY, maxY);
+                    int attempts = 0; 
+                    do
+                    {
+                        randomY = Random.Range(jellyfishMinY, jellyfishMaxY);
+                        attempts++;
+                        if (attempts > 20)
+                        {
+                            Debug.LogWarning("해파리 Y값 차이를 만족하는 위치를 못찾음. 랜덤 위치에 생성.");
+                            break;
+                        }
+                    }
+                    while (Mathf.Abs(randomY - lastJellyfishY) < minJellyfishYDifference);
                 }
+
                 newObstacle.transform.position = new Vector3(spawnXPosition, randomY, 0);
-                lastPipeY = randomY;
-                wasLastSpawnPipe = true;
+                lastJellyfishY = randomY; 
             }
-            else 
+            else
             {
-                float randomY = Random.Range(minY, maxY);
+                
+                float randomY = Random.Range(jellyfishMinY, jellyfishMaxY);
                 newObstacle.transform.position = new Vector3(spawnXPosition, randomY, 0);
-                wasLastSpawnPipe = false; 
             }
 
             timer = 0;
-            
-           
             Destroy(newObstacle, obstacleLifetime);
         }
     }
