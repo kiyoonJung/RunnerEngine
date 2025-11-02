@@ -19,6 +19,7 @@ public class BirdJump : MonoBehaviour
     public int lives = 3;
     public float playerHalfWidth = 0.5f; // X축 경계 제한을 위한 플레이어 너비 (Inspector에서 조정)
     public Sprite invincibleSprite; // <<< 무적 상태일 때 사용할 스프라이트 추가
+    public ParticleSystem[] jumpParticles; // 점프 시 재생할 파티클
 
     // --- 상태 변수 ---
     private float viewportTopY;
@@ -137,6 +138,17 @@ public class BirdJump : MonoBehaviour
                 if (audioSource != null && audioSource.clip != null)
                 {
                     audioSource.Play();
+                }
+                // 5. 점프 파티클 재생 (옵션)
+                if (jumpParticles != null)
+                {
+                    foreach (ParticleSystem particle in jumpParticles)
+                    {
+                        if (particle != null)
+                        {
+                            particle.Play();
+                        }
+                    }
                 }
             }
         }
