@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 using UnityEngine.SceneManagement;
 using Firebase.Firestore;
 using Firebase.Extensions;
@@ -17,11 +18,11 @@ public class LobbyManager : MonoBehaviour
 
     private FirebaseFirestore db;
 
-    // --- 캐릭터 움직임 관련 변수 ---
+    // 캐릭터 움직임 관련 변수
     [Header("Character Movement")]
     public Transform mainCharacter;          // 로비 중앙에 배치할 캐릭터 오브젝트 (Inspector 연결 필요)
     public float moveSpeed = 250.0f;           // 캐릭터 이동 속도
-    // 캐릭터가 이동할 X축 절대 최소/최대 좌표를 설정합니다.
+
     public float minMoveX = -1500f;          // X축 최소 좌표
     public float maxMoveX = 800f;            // X축 최대 좌표
 
@@ -29,10 +30,26 @@ public class LobbyManager : MonoBehaviour
     public float minWaitTime = 2.0f;         // 이동 후 최소 대기 시간
     public float maxWaitTime = 5.0f;         // 이동 후 최대 대기 시간
 
+    // 캐릭터가 이동 가능한 사다리꼴 영역
+    public float yNear = 0f;        // 바닥에서 가장 가까운 Y 좌표 (예: 캐릭터가 서 있는 Y)
+    public float yFar = 500f;       // 바닥에서 가장 먼 Y 좌표 (예: 창문 쪽 Y)
+
+    public float xMinNear = -1000f; // 가까운 쪽 Y(yNear)에서의 최소 X
+    public float xMaxNear = 1000f;  // 가까운 쪽 Y(yNear)에서의 최대 X
+
+    public float xMinFar = -500f;   // 먼 쪽 Y(yFar)에서의 최소 X
+    public float xMaxFar = 500f;    // 먼 쪽 Y(yFar)에서의 최대 X
+
     private Vector3 initialPosition;         // 로비 중앙 초기 위치
     private Vector3 currentTargetPosition;   // 현재 목표 위치
     private float moveTimer = 0f;            // 이동/대기 타이머
     private bool isMoving = false;           // 현재 이동 중인지 여부
+
+    //캐릭터 애니메이션 변수
+    public Animator characterAnimator; // Inspector 연결 필요 (sellru 오브젝트의 Animator)
+    private readonly string IsWalkingParam = "IsWalking"; // Animator 파라미터 "IsWalking" (Bool)
+    private readonly string BlinkTrigger = "Blink"; // Animator 파라미터 "Blink" (Trigger)
+    private Coroutine blinkCoroutine; // 눈 깜빡임 타이머를 관리할 코루틴
 
     private bool isEventPanelOpen = false;   // 이벤트 패널 열림 상태 추적 변수 
     private bool isMailPanelOpen = false;    // 우편함 패널 열림 상태 추적 변수  
@@ -61,6 +78,18 @@ public class LobbyManager : MonoBehaviour
         else
         {
             Debug.LogError("mainCharacter 변수가 LobbyManager에 연결되지 않았습니다. Inspector를 확인하세요.");
+        }
+        if (characterAnimator != null)
+        {
+            // 1. 걷기 애니메이션 상태를 즉시 true로 설정 (Update()보다 먼저 실행)
+            characterAnimator.SetBool(IsWalkingParam, isMoving);
+
+            // 2. 눈 깜빡임 코루틴 시작
+            blinkCoroutine = StartCoroutine(HandleBlinkRoutine());
+        }
+        else
+        {
+            Debug.LogError("characterAnimator 변수가 LobbyManager에 연결되지 않았습니다. Inspector를 확인하세요.");
         }
     }
 
@@ -98,23 +127,48 @@ public class LobbyManager : MonoBehaviour
             {
                 SetNewTarget(); // 대기 시간이 끝나면 새 목표 설정
             }
+            // 애니메이션
+            if (characterAnimator != null)
+            {
+                characterAnimator.SetBool(IsWalkingParam, isMoving);
+            }
         }
     }
 
     // 캐릭터의 새 목표 위치를 설정하고 이동을 시작합니다.
+    //private void SetNewTarget()
+    //{
+    //    // X축 범위 (300f ~ 700f) 내에서 랜덤 목표 위치 설정
+    //    float randomX = Random.Range(minMoveX, maxMoveX);
+
+    //    // Y는 현재 위치를 유지
+    //    currentTargetPosition = new Vector3(randomX, mainCharacter.position.y, mainCharacter.position.z);
+
+    //    // 캐릭터의 방향을 목표를 향하도록 뒤집기 (X축만 고려)
+    //    FlipCharacter(currentTargetPosition.x > mainCharacter.position.x);
+
+    //    isMoving = true;
+    //    Debug.Log($"[캐릭터 움직임] 새 목표 설정: X = {randomX:F2}로 이동 시작");
+    //}
     private void SetNewTarget()
     {
-        // X축 범위 (300f ~ 700f) 내에서 랜덤 목표 위치 설정
-        float randomX = Random.Range(minMoveX, maxMoveX);
+        //Y 위치
+        float randomY = Random.Range(yNear, yFar); // yNear ~ yFar 사이에서 Y 좌표 무작위 선택
 
-        // Y는 현재 위치를 유지
-        currentTargetPosition = new Vector3(randomX, mainCharacter.position.y, mainCharacter.position.z);
+        //Y 위치에 따른 X축 계산
+        (float minX, float maxX) = CalculateMoveBounds(randomY);
 
-        // 캐릭터의 방향을 목표를 향하도록 뒤집기 (X축만 고려)
+        //범위 내에서 X 
+        float randomX = Random.Range(minX, maxX);
+
+        //새로운 목표 위치 설정
+        currentTargetPosition = new Vector3(randomX, randomY, mainCharacter.position.z);
+
+        // 5. 캐릭터의 방향을 목표를 향하도록 뒤집기
         FlipCharacter(currentTargetPosition.x > mainCharacter.position.x);
 
         isMoving = true;
-        Debug.Log($"[캐릭터 움직임] 새 목표 설정: X = {randomX:F2}로 이동 시작");
+        Debug.Log($"[캐릭터 움직임] 새 목표 설정: X = {randomX:F2} (Y = {randomY:F2})로 이동 시작");
     }
 
     // 캐릭터의 좌우 방향을 변경합니다.
@@ -135,6 +189,42 @@ public class LobbyManager : MonoBehaviour
         }
         mainCharacter.localScale = localScale;
     }
+   
+    private (float minX, float maxX) CalculateMoveBounds(float currentY)
+    {
+        float t = Mathf.InverseLerp(yNear, yFar, currentY);
+
+        t = Mathf.Clamp01(t);
+
+        float minX = Mathf.Lerp(xMinNear, xMinFar, t);
+        float maxX = Mathf.Lerp(xMaxNear, xMaxFar, t);
+
+        return (minX, maxX);
+    }
+
+    private IEnumerator HandleBlinkRoutine()
+    {
+        while (true)
+        {
+            // 1. 다음 깜빡임까지의 무작위 대기 시간
+            float waitTime = Random.Range(3.0f, 7.0f); // 3초 ~ 7초 사이
+            yield return new WaitForSeconds(waitTime);
+
+            // 2. [핵심 제한] 걷는 중이 아닐 때 (isMoving == false)만 깜빡임 실행
+            if (!isMoving && characterAnimator != null)
+            {
+                // Blink Trigger를 실행하여 눈 깜빡임 애니메이션을 재생
+                characterAnimator.SetTrigger(BlinkTrigger);
+                Debug.Log("[Animation] Blink Trigger 실행.");
+            }
+            else if (isMoving)
+            {
+                // 걷는 중이라면 waitTime이 끝났더라도 다음 프레임에 다시 확인
+                yield return null;
+            }
+        }
+    }
+
 
     private void DisplayProfile(string nickname)
     {
