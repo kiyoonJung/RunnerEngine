@@ -1269,7 +1269,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &579586818
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1767,8 +1767,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   warmCarpetObject: {fileID: 873347841}
   trophy_1stObject: {fileID: 208004326}
-  trophy_2ndObject: {fileID: 0}
-  trophy_3rdObject: {fileID: 0}
+  trophy_2ndObject: {fileID: 1921839851}
+  trophy_3rdObject: {fileID: 1977529114}
 --- !u!1 &646833578
 GameObject:
   m_ObjectHideFlags: 0
@@ -2212,7 +2212,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &873347842
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5790,7 +5790,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1821789356
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6864,7 +6864,7 @@ Transform:
   m_GameObject: {fileID: 2024442255}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -25.28, y: -3.55, z: 0}
+  m_LocalPosition: {x: -25.28003, y: -3.5500488, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
