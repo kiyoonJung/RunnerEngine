@@ -42,7 +42,7 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    void Start()
+    async void Start()
     {
         db = FirebaseFirestore.DefaultInstance;
 
@@ -58,12 +58,10 @@ public class InventoryManager : MonoBehaviour
         }
 
         // 초기 인벤토리 데이터 로드
-        LoadInventoryAsync();
+        await LoadInventoryAsync();
     }
 
-    /// <summary>
-    /// Firestore에서 현재 사용자의 인벤토리 데이터를 비동기적으로 로드합니다.
-    /// </summary>
+    // Firestore에서 현재 사용자의 인벤토리 데이터를 비동기적으로 로드합니다.
     public async Task LoadInventoryAsync()
     {
         if (db == null || string.IsNullOrEmpty(studentId)) return;
@@ -104,13 +102,8 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// [핵심 함수] 우편함 보상(아이템)을 획득하고 Firestore에 기록합니다.
-    /// MailManager.cs에서 호출됩니다.
-    /// </summary>
-    /// <param name="itemId">획득할 아이템의 고유 ID (MailData.RewardItemId)</param>
-    /// <returns>획득 성공 여부 (true: 성공, false: 실패 또는 이미 소유)</returns>
-    // **CS0029 오류 해결을 위해 Task<bool>로 변경되었습니다.**
+    // [핵심 함수] 우편함 보상(아이템)을 획득하고 Firestore에 기록합니다.
+    // MailManager.cs에서 호출됩니다.
     public async Task<bool> ClaimItem(string itemId)
     {
         if (db == null || string.IsNullOrEmpty(studentId))
@@ -164,12 +157,7 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 특정 아이템을 소유하고 있는지 확인합니다.
-    /// HouseManager.cs에서 호출됩니다.
-    /// </summary>
-    /// <param name="itemId">확인할 아이템의 ID</param>
-    /// <returns>소유 여부</returns>
+    // 특정 아이템을 소유하고 있는지 확인합니다.
     public bool IsItemOwned(string itemId)
     {
         // 로컬 캐시를 통해 빠른 체크
