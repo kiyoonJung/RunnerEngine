@@ -398,7 +398,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 161.3
+  m_fontSize: 145
   m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11026,7 +11026,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1206110535
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11043,7 +11043,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -30, y: -0.0000076293945}
+  m_AnchoredPosition: {x: -30.7, y: -17.2}
   m_SizeDelta: {x: 2398.6396, y: 1009.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1206110536
@@ -11059,7 +11059,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8, g: 0.12842648, b: 0.14539804, a: 0.5254902}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.16470589}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11143,8 +11143,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8797465355945472807, guid: 99c6719ef0ac0644ab33f50e98acd294, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1221518673}
   m_SourcePrefab: {fileID: 100100000, guid: 99c6719ef0ac0644ab33f50e98acd294, type: 3}
+--- !u!1 &1221518672 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8797465355945472807, guid: 99c6719ef0ac0644ab33f50e98acd294, type: 3}
+  m_PrefabInstance: {fileID: 1221518671}
+  m_PrefabAsset: {fileID: 0}
+--- !u!50 &1221518673
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221518672}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1225596194
 GameObject:
   m_ObjectHideFlags: 0

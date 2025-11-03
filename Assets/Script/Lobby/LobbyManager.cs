@@ -1,10 +1,12 @@
-using UnityEngine;
-using TMPro;
-using System.Collections;
-using UnityEngine.SceneManagement;
-using Firebase.Firestore;
 using Firebase.Extensions;
+using Firebase.Firestore;
+using System.Collections;
+using System.Collections.Generic;
 using System.Text;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -17,6 +19,9 @@ public class LobbyManager : MonoBehaviour
     public MailManager mailManager;
 
     private FirebaseFirestore db;
+    private string currentPlayerNickname;
+    public Image lobbyProfileImage;
+    public List<ProfileData> allProfilesData;
 
     // 캐릭터 움직임 관련 변수
     [Header("Character Movement")]
@@ -60,7 +65,9 @@ public class LobbyManager : MonoBehaviour
     {
         // 1. 로그인 닉네임 불러오기
         string CurrentStudentId = PlayerPrefs.GetString("CurrentStudentId", "Guest");
+        currentPlayerNickname = CurrentStudentId;
         DisplayProfile(CurrentStudentId);
+        InitializeFirebaseAndLoadProfile();
 
         // 2. 캐릭터 움직임 초기화
         if (mainCharacter != null)
@@ -91,6 +98,80 @@ public class LobbyManager : MonoBehaviour
         {
             Debug.LogError("characterAnimator 변수가 LobbyManager에 연결되지 않았습니다. Inspector를 확인하세요.");
         }
+    }
+    private void InitializeFirebaseAndLoadProfile()
+    {
+        // 1. FirebaseManager에서 DB 인스턴스 가져오기
+        if (FirebaseManager.Instance != null && FirebaseManager.Instance.db != null)
+        {
+            db = FirebaseManager.Instance.db;
+
+            // 2. 닉네임이 Guest가 아닐 때만 프로필 이미지를 Firestore에서 로드합니다.
+            if (currentPlayerNickname != "Guest")
+            {
+                LoadProfileImageFromFirestore(currentPlayerNickname);
+            }
+            else
+            {
+                Debug.LogWarning("게스트 모드이므로 Firestore 프로필 로드를 건너뜁니다.");
+            }
+        }
+        else
+        {
+            Debug.LogError("FirebaseManager 인스턴스 또는 Firestore DB를 찾을 수 없습니다. 프로필 이미지 로드 불가.");
+        }
+    }
+    private void LoadProfileImageFromFirestore(string nickname)
+    {
+        if (db == null || string.IsNullOrEmpty(nickname) || lobbyProfileImage == null)
+        {
+            Debug.LogWarning("DB 연결, 닉네임, 또는 로비 이미지 연결 상태 불량으로 프로필 로드 스킵.");
+            return;
+        }
+
+        // 'users/{nickname}' 문서 참조
+        DocumentReference userDocRef = db.Collection("users").Document(nickname);
+
+        userDocRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted)
+            {
+                Debug.LogError($"[Firestore] 사용자 문서 읽기 실패: {task.Exception}");
+                return;
+            }
+
+            DocumentSnapshot snapshot = task.Result;
+            if (snapshot.Exists)
+            {
+                // 'currentProfileName' 필드 값 가져오기 (ProfileSelectManager에서 저장한 필드 이름)
+                if (snapshot.TryGetValue("currentProfileName", out object profileNameObj))
+                {
+                    string profileName = profileNameObj.ToString();
+
+                    // 3. allProfilesData 리스트에서 해당 이름의 Sprite 찾기
+                    ProfileData selectedData = allProfilesData.Find(data => data.profileName == profileName);
+
+                    if (selectedData != null)
+                    {
+                        // 4. 로비 프로필 이미지 업데이트
+                        lobbyProfileImage.sprite = selectedData.profileSprite;
+                        Debug.Log($"[Profile Load] 로비 프로필 이미지 로드 완료: {profileName}");
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"Firestore에 기록된 프로필 이름 '{profileName}'과 일치하는 데이터셋이 없습니다. (Inspector의 allProfilesData 확인 필요)");
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("Firestore 문서에 'currentProfileName' 필드가 없습니다. 기본 프로필을 표시합니다.");
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"사용자 문서 (users/{nickname})가 Firestore에 존재하지 않습니다. 프로필을 로드할 수 없습니다.");
+            }
+        });
     }
 
     void Update()
@@ -135,21 +216,6 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    // 캐릭터의 새 목표 위치를 설정하고 이동을 시작합니다.
-    //private void SetNewTarget()
-    //{
-    //    // X축 범위 (300f ~ 700f) 내에서 랜덤 목표 위치 설정
-    //    float randomX = Random.Range(minMoveX, maxMoveX);
-
-    //    // Y는 현재 위치를 유지
-    //    currentTargetPosition = new Vector3(randomX, mainCharacter.position.y, mainCharacter.position.z);
-
-    //    // 캐릭터의 방향을 목표를 향하도록 뒤집기 (X축만 고려)
-    //    FlipCharacter(currentTargetPosition.x > mainCharacter.position.x);
-
-    //    isMoving = true;
-    //    Debug.Log($"[캐릭터 움직임] 새 목표 설정: X = {randomX:F2}로 이동 시작");
-    //}
     private void SetNewTarget()
     {
         //Y 위치
@@ -228,7 +294,6 @@ public class LobbyManager : MonoBehaviour
 
     private void DisplayProfile(string nickname)
     {
-        // ... (기존 DisplayProfile 로직 유지) ...
         if (profileNicknameText != null)
         {
             profileNicknameText.text = nickname;

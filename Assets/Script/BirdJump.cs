@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Services.Analytics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -133,6 +134,20 @@ public class BirdJump : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
                 // 3. 위쪽 방향으로 jumpPower만큼 순간적인 힘을 가합니다.
                 rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+
+                // 애널리스트에 점프 횟수 기록
+                try
+                {
+                    // "Jump"라는 커스텀 이벤트를 파라미터 없이 전송합니다.
+                    // 이 이벤트가 한 번 호출될 때마다 점프 횟수 1회가 기록됩니다.
+                    AnalyticsService.Instance.RecordEvent("Jump");
+                    Debug.Log("점프 이벤트 기록!");
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogError($"점프 Analytics 이벤트 전송 실패: {e.Message}");
+                }
+
                 // 4. 점프 소리 재생 (옵션)
                 AudioSource audioSource = GetComponent<AudioSource>();
                 if (audioSource != null && audioSource.clip != null)

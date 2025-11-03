@@ -19,18 +19,18 @@ public class Move : MonoBehaviour
     private static SpriteRenderer playerSpriteRenderer;
     private static Sprite baseSprite; // 기본 스프라이트 저장
 
-    // 색상 변경 관리 및 변수 설정 
-    private static readonly float COLOR_CHANGE_STEP = 5f;
-    // 속도 단계별로 적용할 색상 배열 (원하는 색상으로 설정 가능)
-    private static readonly Color[] SPEED_COLORS = new Color[]
-    {
-        Color.red,       // 4f ~ 5.9f
-        Color.magenta,   // 6f ~ 7.9f
-        Color.yellow,    // 8f ~ 9.9f
-        Color.cyan       // 10f ~ 11.9f (���� ��ȯ)
-    };
+    //// 색상 변경 관리 및 변수 설정 
+    //private static readonly float COLOR_CHANGE_STEP = 5f;
+    //// 속도 단계별로 적용할 색상 배열 (원하는 색상으로 설정 가능)
+    //private static readonly Color[] SPEED_COLORS = new Color[]
+    //{
+    //    Color.red,       // 4f ~ 5.9f
+    //    Color.magenta,   // 6f ~ 7.9f
+    //    Color.yellow,    // 8f ~ 9.9f
+    //    Color.cyan       // 10f ~ 11.9f (���� ��ȯ)
+    //};
 
-    private static int currentColorIndex = 0;
+    //private static int currentColorIndex = 0;
 
     // -------------------------------------
 
@@ -93,7 +93,7 @@ public class Move : MonoBehaviour
         {
             speedIndicatorUI.SetActive(true);
             uiShown = true;
-            UpdateColorBasedOnSpeed();
+            //UpdateColorBasedOnSpeed();
         }
         // 초기화 시 스프라이트 상태 업데이트
         UpdatePlayerSprite();
@@ -109,13 +109,13 @@ public class Move : MonoBehaviour
         if (BirdJump.IsInvincible || BirdJump.IsGameReallyOver) return;
 
         if (playerSpriteRenderer == null) return;
-        // 10f 이상: 35콤보입니다.
-        if (speed >= 10f)
+        // 10f 이상: 20콤보입니다.
+        if (speed >= 6.9f)
         {
             playerSpriteRenderer.sprite = sceondspeedimage;
         }
-        // 6.9f 이상 10f 미만: 20콤보입니다.
-        else if (speed >= 6.9f)
+        // 4.9f 이상 10f 미만: 10콤보입니다.
+        else if (speed >= 4.9f)
         {
             playerSpriteRenderer.sprite = firstspeedimage;
         }
@@ -130,26 +130,26 @@ public class Move : MonoBehaviour
         }
     }
 
-    // 속도에 따른 이펙트 출력(ui임)
-    private static void UpdateColorBasedOnSpeed()
-    {
-        if (speedIndicatorImage == null || !uiShown) return;
-        // ACTIVATION_SPEED 미만이면 색 업데이트
-        if (speed < ACTIVATION_SPEED) return;
-        int newIndex = Mathf.FloorToInt((speed - ACTIVATION_SPEED) / COLOR_CHANGE_STEP);
-        //배열 크기 넘어가지 않게 해주는 연산
-        int colorArrayLength = SPEED_COLORS.Length;
-        int targetColorIndex = newIndex % colorArrayLength;
+    //// 속도에 따른 이펙트 출력(ui임)
+    //private static void UpdateColorBasedOnSpeed()
+    //{
+    //    if (speedIndicatorImage == null || !uiShown) return;
+    //    // ACTIVATION_SPEED 미만이면 색 업데이트
+    //    if (speed < ACTIVATION_SPEED) return;
+    //    int newIndex = Mathf.FloorToInt((speed - ACTIVATION_SPEED) / COLOR_CHANGE_STEP);
+    //    //배열 크기 넘어가지 않게 해주는 연산
+    //    int colorArrayLength = SPEED_COLORS.Length;
+    //    int targetColorIndex = newIndex % colorArrayLength;
 
 
-        // 현재 인덱스랑 다르면 색 바꾸기
-        if (targetColorIndex != currentColorIndex)
-        {
-            currentColorIndex = targetColorIndex;
-            speedIndicatorImage.color = SPEED_COLORS[currentColorIndex];
-            Debug.Log($"Speed Color Changed to Index: {currentColorIndex}, Color: {SPEED_COLORS[currentColorIndex]}");
-        }
-    }
+    //    // 현재 인덱스랑 다르면 색 바꾸기
+    //    if (targetColorIndex != currentColorIndex)
+    //    {
+    //        currentColorIndex = targetColorIndex;
+    //        speedIndicatorImage.color = SPEED_COLORS[currentColorIndex];
+    //        Debug.Log($"Speed Color Changed to Index: {currentColorIndex}, Color: {SPEED_COLORS[currentColorIndex]}");
+    //    }
+    //}
 
     public static void IncreaseSpeed(float increaseAmount)
     {
@@ -162,13 +162,13 @@ public class Move : MonoBehaviour
             {
                 speedIndicatorUI.SetActive(true);
                 uiShown = true;
-                UpdateColorBasedOnSpeed();
+                //UpdateColorBasedOnSpeed();
                 Debug.Log($"Speed ({ACTIVATION_SPEED}f) reached! Indicator UI displayed.");
             }
         }
         if (uiShown)
         {
-            UpdateColorBasedOnSpeed();
+            //UpdateColorBasedOnSpeed();
         }
         if (instance != null)
         {
@@ -183,7 +183,7 @@ public class Move : MonoBehaviour
         {
             speedIndicatorUI.SetActive(false);
             uiShown = false;
-            currentColorIndex = 0;
+            //currentColorIndex = 0;
         }
         Move instance = FindAnyObjectByType<Move>();
         if (instance != null)
