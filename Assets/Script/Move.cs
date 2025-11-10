@@ -1,145 +1,90 @@
-//using System.Collections;
-//using System.Collections.Generic;
-//using UnityEngine;
-//using System.Linq;
-
-//public class Move : MonoBehaviour
-//{
-//    // staticÀ¸·Î ¼±¾ğÇÏ¿© ¸ğµç ÀÎ½ºÅÏ½º°¡ ÇÏ³ªÀÇ speed °ªÀ» °øÀ¯ÇÏµµ·Ï ÇÕ´Ï´Ù.
-//    public static float speed = 3f;
-//    // speed È¿°ú¸¦ È°¼ºÈ­ÇÒ ¼Óµµ ±âÁØ
-//    private static readonly float ACTIVATION_SPEED = 4f;
-//    // UI ÂüÁ¶ ¹× »óÅÂ º¯¼ö
-//    private static GameObject speedIndicatorUI; // Æ¯Á¤ ¼Óµµ µµ´Ş ½Ã Ç¥½ÃÇÒ UI ¿ÀºêÁ§Æ®
-//    private static bool uiShown = false; // UI°¡ ÀÌ¹Ì Ç¥½ÃµÇ¾ú´ÂÁö È®ÀÎÇÏ´Â ÇÃ·¡±×
-
-
-//    // ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®¸¦ Æ÷ÇÔÇÏ¿© ÅÂ±×·Î Ã£´Â ÇïÆÛ ÇÔ¼ö
-//    private static GameObject FindInactiveObjectWithTag(string tag)
-//    {
-//        // ¾ÀÀÇ ¸ğµç Transform ÄÄÆ÷³ÍÆ®(ºñÈ°¼º Æ÷ÇÔ)¸¦ °¡Á®¿Í¼­ ÅÂ±×¸¦ È®ÀÎÇÕ´Ï´Ù.
-//        // ÀÌ´Â ºñÈ°¼ºÈ­µÈ Canvas ³»ºÎÀÇ ÀÚ½Ä ¿ÀºêÁ§Æ®¸¦ Ã£±â À§ÇÑ ÀÏ¹İÀûÀÎ ¹æ¹ıÀÔ´Ï´Ù.
-//        return Resources.FindObjectsOfTypeAll<GameObject>()
-//               .FirstOrDefault(go => go.tag == tag);
-//    }
-//    void Start()
-//    {
-//        // UI ¿ä¼Ò¸¦ ÇÑ ¹ø¸¸ Ã£°í ÃÊ±âÈ­ÇÕ´Ï´Ù.
-//        if (speedIndicatorUI == null)
-//        {
-//            // ¾À¿¡¼­ "SpeedIndicator" ÅÂ±×°¡ ºÙÀº UI GameObject¸¦ Ã£½À´Ï´Ù.
-//            speedIndicatorUI = FindInactiveObjectWithTag("SpeedIndicator");
-
-//            if (speedIndicatorUI != null)
-//            {
-//                // ½ÃÀÛ ½Ã UI¸¦ ¼û±é´Ï´Ù.
-//                speedIndicatorUI.SetActive(false);
-//            }
-//            else
-//            {
-//                // UI ¿ÀºêÁ§Æ®¸¦ Ã£Áö ¸øÇßÀ» °æ¿ì ¸íÈ®ÇÑ ¿¡·¯ ¸Ş½ÃÁö¸¦ Ãâ·ÂÇÕ´Ï´Ù.
-//                Debug.LogError("Error: UI GameObject with Tag 'SpeedIndicator' not found. Please ensure the UI element has the correct Tag in the Inspector.");
-//            }
-//        }
-//    }
-
-//    // Update is called once per frame
-//    void Update()
-//    {
-//        // static speed¸¦ »ç¿ëÇÏ¿© ÀÌµ¿
-//        transform.position += Vector3.left * speed * Time.deltaTime;
-//    }
-
-//    /// ¿ÜºÎ ½ºÅ©¸³Æ®¿¡¼­ ÆÄÀÌÇÁÀÇ ÀÌµ¿ ¼Óµµ¸¦ Áõ°¡½ÃÅ°´Â Á¤Àû ÇÔ¼öÀÔ´Ï´Ù.
-//    /// <param name="increaseAmount">Áõ°¡½ÃÅ³ ¼Óµµ °ª</param>
-//    public static void IncreaseSpeed(float increaseAmount)
-//    {
-//        speed += increaseAmount;
-//        // µğ¹ö±× ¿ë: ¼Óµµ°¡ Áõ°¡ÇßÀ½À» ÄÜ¼Ö¿¡ Ç¥½Ã
-//        Debug.Log("Pipe speed increased to: " + speed);
-//        // ¼Óµµ°¡ 4f ÀÌ»ó¿¡ µµ´ŞÇß°í, ¾ÆÁ÷ UI°¡ Ç¥½ÃµÇÁö ¾Ê¾Ò´Ù¸é Ç¥½ÃÇÕ´Ï´Ù.
-//        if (speed >= ACTIVATION_SPEED && !uiShown)
-//        {
-//            if (speedIndicatorUI != null)   
-//            {
-//                speedIndicatorUI.SetActive(true);
-//                uiShown = true;
-//                Debug.Log("Speed (10f) reached! Indicator UI displayed.");
-//            }
-//        }
-//    }
-
-//    public static void ResetSpeed()
-//    {
-//        speed = 3f;
-//        // µğ¹ö±× ¿ë: ¸®¼Â
-//        Debug.Log("Pipe speed reset");
-//        // --- ¼Óµµ ¸®¼Â ½Ã UI ¼û±è ·ÎÁ÷ ---
-//        if (speedIndicatorUI != null && uiShown)
-//        {
-//            speedIndicatorUI.SetActive(false);
-//            uiShown = false;
-//        }
-//    }
-//}
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI; // Image ÄÄÆ÷³ÍÆ®¸¦ »ç¿ëÇÏ±â À§ÇØ Ãß°¡
+using UnityEngine.UI;
 using System.Linq;
 
 public class Move : MonoBehaviour
 {
-    private static readonly float INITIAL_SPEED = 3f;
-    // UI¸¦ È°¼ºÈ­ÇÒ ¼Óµµ ±âÁØ (4fºÎÅÍ ½ÃÀÛ)
+    //MakePipe.csì—ì„œ ì ‘ê·¼í•  ìˆ˜ ìˆë„ë¡ publicìœ¼ë¡œ ë³€ê²½í•˜ê² ìŠµë‹ˆë‹¤
+    public static readonly float INITIAL_SPEED = 3f;
+    // UIë¥¼ í™œì„±í™” í•  ì†ë„ ê¸°ì¤€(ì†ë„ì´í™íŠ¸)
     private static readonly float ACTIVATION_SPEED = 10f;
+    // ì†ë„ì— ë”°ë¥¸ ìºë¦­í„° ì´ë¯¸ì§€ ë³€ê²½ 
+    [Tooltip("ìºë¦­í„°ê°€ 6.9f ì´ìƒì¼ ë•Œ ì‚¬ìš©í•  ìŠ¤í”„ë¼ì´íŠ¸")]
+    public Sprite firstspeedimage;
+    [Tooltip("ìºë¦­í„°ê°€ 10f ì´ìƒì¼ ë•Œ ì‚¬ìš©í•  ìŠ¤í”„ë¼ì´íŠ¸")]
+    public Sprite sceondspeedimage;
 
-    // --- »ö»ó º¯°æ °ü·Ã »ó¼ö ¹× º¯¼ö ---
-    // ¼Óµµ ´Ü°è°¡ ÀÌ °ª(2f) Áõ°¡ÇÒ ¶§¸¶´Ù »ö»óÀÌ º¯°æµË´Ï´Ù.
+    private static SpriteRenderer playerSpriteRenderer;
+    private static Sprite baseSprite; // ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸ ì €ì¥
+
+    // ìƒ‰ìƒ ë³€ê²½ ê´€ë¦¬ ë° ë³€ìˆ˜ ì„¤ì • 
     private static readonly float COLOR_CHANGE_STEP = 5f;
-
-    // ¼Óµµ ´Ü°èº°·Î Àû¿ëÇÒ »ö»ó ¹è¿­ (¿øÇÏ´Â »ö»óÀ¸·Î º¯°æ °¡´É)
+    // ì†ë„ ë‹¨ê³„ë³„ë¡œ ì ìš©í•  ìƒ‰ìƒ ë°°ì—´ (ì›í•˜ëŠ” ìƒ‰ìƒìœ¼ë¡œ ì„¤ì • ê°€ëŠ¥)
     private static readonly Color[] SPEED_COLORS = new Color[]
     {
         Color.red,       // 4f ~ 5.9f
         Color.magenta,   // 6f ~ 7.9f
         Color.yellow,    // 8f ~ 9.9f
-        Color.cyan       // 10f ~ 11.9f (ÀÌÈÄ ¼øÈ¯)
+        Color.cyan       // 10f ~ 11.9f (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯)
     };
-    private static int currentColorIndex = 0; // ÇöÀç Àû¿ëµÈ »ö»ó ÀÎµ¦½º
+
+    private static int currentColorIndex = 0;
+
     // -------------------------------------
 
-    // Á¤Àû º¯¼ö: ¸ğµç ÆÄÀÌÇÁ ÀÎ½ºÅÏ½º°¡ ÇÏ³ªÀÇ speed °ªÀ» °øÀ¯ÇÏµµ·Ï ÇÕ´Ï´Ù.
+    // í˜„ì¬ ì†ë„: ëª¨ë“  ì˜¤ë¸Œì íŠ¸ ì¸ìŠ¤í„´ìŠ¤ê°€ í•˜ë‚˜ì˜ speed ê°’ì„ ê³µìœ í•˜ë„ë¡ staticìœ¼ë¡œ ì„¤ì •í•˜ê² ìŠµë‹ˆë‹¤.
     public static float speed = INITIAL_SPEED;
-
-    // UI ÂüÁ¶ ¹× »óÅÂ º¯¼ö
+    // UI í‘œì‹œ ìƒíƒœ ë° ë³€ìˆ˜
     private static GameObject speedIndicatorUI;
-    private static Image speedIndicatorImage; // »ö»ó Á¶ÀÛÀ» À§ÇÑ Image ÄÄÆ÷³ÍÆ® ÂüÁ¶
+    private static Image speedIndicatorImage;
     private static bool uiShown = false;
 
-    // ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®¸¦ Æ÷ÇÔÇÏ¿© ÅÂ±×·Î Ã£´Â ÇïÆÛ ÇÔ¼ö
+    // ì”¬ì— ìˆëŠ” ëª¨ë“  'SyncAnimationToGameSpeed' ìŠ¤í¬ë¦½íŠ¸ë¥¼ ë‹´ì•„ë‘˜ ë¦¬ìŠ¤íŠ¸
+    private static List<SyncAnimationToGameSpeed> syncedAnimators = new List<SyncAnimationToGameSpeed>();
+
+
+    // ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ë¥¼ í¬í•¨í•˜ì—¬ íƒœê·¸ë¡œ ì°¾ëŠ” ìœ í‹¸ë¦¬í‹° í•¨ìˆ˜
     private static GameObject FindInactiveObjectWithTag(string tag)
     {
-        // FindObjectsOfTypeAllÀº ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®µµ Ã£À» ¼ö ÀÖÁö¸¸,
-        // UnityEngine.Resources ³×ÀÓ½ºÆäÀÌ½º¿¡ ÀÇÁ¸ÇÕ´Ï´Ù.
+        // FindObjectsOfTypeAllì€ ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ë„ ì°¾ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         return Resources.FindObjectsOfTypeAll<GameObject>()
                .FirstOrDefault(go => go.tag == tag);
     }
 
     void Start()
     {
-        // UI ¿ä¼Ò¸¦ ÇÑ ¹ø¸¸ Ã£°í ÃÊ±âÈ­ÇÕ´Ï´Ù.
+        // í”Œë ˆì´ì–´ ìŠ¤í”„ë¼ì´íŠ¸ ì´ˆê¸°í™”
+        if (playerSpriteRenderer == null)
+        {
+            // Player íƒœê·¸ë¥¼ ê°€ì§„ ì˜¤ë¸Œì íŠ¸ë¥¼ ì°¾ì•„ì•¼ í•©ë‹ˆë‹¤. (ì”¬ì— Player íƒœê·¸ë¥¼ ê°€ì§„ ì˜¤ë¸Œì íŠ¸ê°€ ìˆë‹¤ê³  ê°€ì •)
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+            {
+                playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
+                if (playerSpriteRenderer != null)
+                {
+                    baseSprite = playerSpriteRenderer.sprite;
+                }
+                else
+                {
+                    Debug.LogError("Error: Player object found, but SpriteRenderer component is missing!");
+                }
+            }
+            else
+            {
+                Debug.LogError("Error: Player GameObject with Tag 'Player' not found. Cannot control sprite.");
+            }
+        }
+
+        // ì‹œì‘ì‹œ ì´í™íŠ¸ ì´ˆê¸°í™”
         if (speedIndicatorUI == null)
         {
             speedIndicatorUI = FindInactiveObjectWithTag("SpeedIndicator");
-
             if (speedIndicatorUI != null)
             {
-                // Image ÄÄÆ÷³ÍÆ® ÂüÁ¶ È¹µæ
                 speedIndicatorImage = speedIndicatorUI.GetComponent<Image>();
-
-                // ½ÃÀÛ ½Ã UI¸¦ ¼û±é´Ï´Ù.
                 speedIndicatorUI.SetActive(false);
             }
             else
@@ -148,41 +93,61 @@ public class Move : MonoBehaviour
             }
         }
 
-        // Á¤Àû º¯¼ö´Â ÇÑ ¹ø¸¸ ÃÊ±âÈ­µÇ¹Ç·Î, ÀÌ¹Ì ACTIVATION_SPEED¸¦ ³Ñ¾úÀ» °æ¿ì »óÅÂ¸¦ µ¿±âÈ­ÇÕ´Ï´Ù.
+        // ë§Œì•½ ì‹œì‘í•˜ìë§ˆì ì†ë„ê°€ ì¡°ê±´ì„ ë§Œì¡±í–ˆì„ë•Œ
         if (speed >= ACTIVATION_SPEED && speedIndicatorUI != null)
         {
             speedIndicatorUI.SetActive(true);
             uiShown = true;
-            // ½ÃÀÛ ½Ã ÀÌ¹Ì ACTIVATION_SPEED¸¦ ³Ñ¾úÀ» °æ¿ì »ö»ó Àû¿ë
             UpdateColorBasedOnSpeed();
         }
+        // ì´ˆê¸°í™” ì‹œ ìŠ¤í”„ë¼ì´íŠ¸ ìƒíƒœ ì—…ë°ì´íŠ¸
+        UpdatePlayerSprite();
     }
 
-    // Update´Â ÇÁ·¹ÀÓ´ç ÇÑ ¹ø È£ÃâµË´Ï´Ù.
     void Update()
     {
         transform.position += Vector3.left * speed * Time.deltaTime;
     }
+    // ì†ë„ì— ë”°ë¥¸ í‘œì •ë³€í™”
+    public void UpdatePlayerSprite()
+    {
+        if (BirdJump.IsInvincible || BirdJump.IsGameReallyOver) return;
 
-    /// <summary>
-    /// ¼Óµµ ´Ü°è¿¡ µû¶ó UI ÀÌ¹ÌÁöÀÇ »ö»óÀ» ¾÷µ¥ÀÌÆ®ÇÕ´Ï´Ù.
-    /// </summary>
+        if (playerSpriteRenderer == null) return;
+        // 10f ì´ìƒ: 35ì½¤ë³´ì…ë‹ˆë‹¤.
+        if (speed >= 10f)
+        {
+            playerSpriteRenderer.sprite = sceondspeedimage;
+        }
+        // 6.9f ì´ìƒ 10f ë¯¸ë§Œ: 20ì½¤ë³´ì…ë‹ˆë‹¤.
+        else if (speed >= 6.9f)
+        {
+            playerSpriteRenderer.sprite = firstspeedimage;
+        }
+        // 7f ë¯¸ë§Œ: ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸
+        else
+        {
+            // í˜„ì¬ ìŠ¤í”„ë¼ì´íŠ¸ê°€ ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸ê°€ ì•„ë‹ ê²½ìš°ë§Œ ë³€ê²½
+            if (playerSpriteRenderer.sprite != baseSprite)
+            {
+                playerSpriteRenderer.sprite = baseSprite;
+            }
+        }
+    }
+
+    // ì†ë„ì— ë”°ë¥¸ ì´í™íŠ¸ ì¶œë ¥(uiì„)
     private static void UpdateColorBasedOnSpeed()
     {
         if (speedIndicatorImage == null || !uiShown) return;
-
-        // ACTIVATION_SPEED (4f) ¹Ì¸¸ÀÌ¸é »ö»ó º¯°æ ºÒÇÊ¿ä
+        // ACTIVATION_SPEED ë¯¸ë§Œì´ë©´ ìƒ‰ ì—…ë°ì´íŠ¸
         if (speed < ACTIVATION_SPEED) return;
-
-        // 4f¸¦ ±âÁØÀ¸·Î 2f ´ÜÀ§·Î ÀÎµ¦½º¸¦ °è»êÇÕ´Ï´Ù.
-        // ¿¹½Ã: (4.0f - 4f) / 2f = 0, (6.0f - 4f) / 2f = 1
         int newIndex = Mathf.FloorToInt((speed - ACTIVATION_SPEED) / COLOR_CHANGE_STEP);
-
-        // ¹è¿­ Å©±â¸¦ ¹ş¾î³ªÁö ¾Êµµ·Ï ³ª¸ÓÁö ¿¬»êÀ¸·Î ¼øÈ¯½ÃÅµ´Ï´Ù.
+        //ë°°ì—´ í¬ê¸° ë„˜ì–´ê°€ì§€ ì•Šê²Œ í•´ì£¼ëŠ” ì—°ì‚°
         int colorArrayLength = SPEED_COLORS.Length;
         int targetColorIndex = newIndex % colorArrayLength;
 
-        // »ö»ó ÀÎµ¦½º°¡ ½ÇÁ¦·Î º¯°æµÇ¾úÀ» ¶§¸¸ ¾÷µ¥ÀÌÆ®
+
+        // í˜„ì¬ ì¸ë±ìŠ¤ë‘ ë‹¤ë¥´ë©´ ìƒ‰ ë°”ê¾¸ê¸°
         if (targetColorIndex != currentColorIndex)
         {
             currentColorIndex = targetColorIndex;
@@ -191,55 +156,84 @@ public class Move : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// ¿ÜºÎ ½ºÅ©¸³Æ®¿¡¼­ ÆÄÀÌÇÁÀÇ ÀÌµ¿ ¼Óµµ¸¦ Áõ°¡½ÃÅ°´Â Á¤Àû ÇÔ¼öÀÔ´Ï´Ù.
-    /// </summary>
-    /// <param name="increaseAmount">Áõ°¡½ÃÅ³ ¼Óµµ °ª</param>
+    // --- ì• ë‹ˆë©”ì´í„°ë¥¼ ë¦¬ìŠ¤íŠ¸ì— ë“±ë¡í•˜ëŠ” í•¨ìˆ˜ ---
+    public static void RegisterAnimator(SyncAnimationToGameSpeed animator)
+    {
+        if (!syncedAnimators.Contains(animator))
+        {
+            syncedAnimators.Add(animator);
+            // ë“±ë¡ë  ë•Œ í˜„ì¬ ì†ë„ì— ë§ê²Œ ë°”ë¡œ ì—…ë°ì´íŠ¸
+            animator.UpdateAnimationSpeed(speed, INITIAL_SPEED); 
+        }
+    }
+
+    // --- ì• ë‹ˆë©”ì´í„°ë¥¼ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°í•˜ëŠ” í•¨ìˆ˜ ---
+    public static void UnregisterAnimator(SyncAnimationToGameSpeed animator)
+    {
+        if (syncedAnimators.Contains(animator))
+        {
+            syncedAnimators.Remove(animator);
+        }
+    }
+
     public static void IncreaseSpeed(float increaseAmount)
     {
+        // ì†ë„ ì¦ê°€ ì‹œ ìŠ¤í”„ë¼ì´íŠ¸ ì—…ë°ì´íŠ¸
+        Move instance = FindAnyObjectByType<Move>();
         speed += increaseAmount;
-
-        // --- UI Ç¥½Ã ·ÎÁ÷ ---
-        // ¼Óµµ°¡ 4f ÀÌ»ó¿¡ µµ´ŞÇß°í, ¾ÆÁ÷ UI°¡ Ç¥½ÃµÇÁö ¾Ê¾Ò´Ù¸é Ç¥½ÃÇÕ´Ï´Ù.
         if (speed >= ACTIVATION_SPEED && !uiShown)
         {
             if (speedIndicatorUI != null)
             {
                 speedIndicatorUI.SetActive(true);
                 uiShown = true;
-                // UI°¡ Ã³À½ Ç¥½ÃµÉ ¶§ÀÇ »ö»óµµ Áï½Ã Àû¿ëÇÕ´Ï´Ù.
                 UpdateColorBasedOnSpeed();
                 Debug.Log($"Speed ({ACTIVATION_SPEED}f) reached! Indicator UI displayed.");
             }
         }
-
-        // ¼Óµµ°¡ Áõ°¡ÇÒ ¶§¸¶´Ù »ö»ó ¾÷µ¥ÀÌÆ® ·ÎÁ÷À» È£ÃâÇÕ´Ï´Ù.
         if (uiShown)
         {
             UpdateColorBasedOnSpeed();
         }
-        // -----------------------------
-
+        // --- ëª¨ë“  ì• ë‹ˆë©”ì´í„° ì†ë„ ì—…ë°ì´íŠ¸ ---
+        foreach (var anim in syncedAnimators)
+        {
+            if (anim != null)
+            {
+                anim.UpdateAnimationSpeed(speed, INITIAL_SPEED);
+            }
+        }
+        if (instance != null)
+        {
+            instance.UpdatePlayerSprite();
+        }
         Debug.Log("Pipe speed increased to: " + speed);
     }
-
-    /// <summary>
-    /// ¿ÜºÎ ½ºÅ©¸³Æ®¿¡¼­ ÆÄÀÌÇÁÀÇ ÀÌµ¿ ¼Óµµ¸¦ ÃÊ±â °ª(3f)À¸·Î Àç¼³Á¤ÇÏ´Â Á¤Àû ÇÔ¼öÀÔ´Ï´Ù.
-    /// </summary>
     public static void ResetSpeed()
     {
         speed = INITIAL_SPEED;
-
-        // --- ¼Óµµ ¸®¼Â ½Ã UI ¼û±è ¹× »óÅÂ ÃÊ±âÈ­ ·ÎÁ÷ ---
         if (speedIndicatorUI != null && uiShown)
         {
             speedIndicatorUI.SetActive(false);
             uiShown = false;
-            // »ö»ó ÀÎµ¦½ºµµ ÃÊ±âÈ­ÇÕ´Ï´Ù.
             currentColorIndex = 0;
         }
-        // ------------------------------------------
 
+        // --- ëª¨ë“  ì• ë‹ˆë©”ì´í„° ì†ë„ ë¦¬ì…‹ ---
+        foreach (var anim in syncedAnimators)
+        {
+            if (anim != null)
+            {
+                // speedê°€ INITIAL_SPEEDì™€ ê°™ìœ¼ë¯€ë¡œ 1ë°°ì†ìœ¼ë¡œ ë¦¬ì…‹ë¨
+                anim.UpdateAnimationSpeed(speed, INITIAL_SPEED);
+            }
+        }
+        
+        Move instance = FindAnyObjectByType<Move>();
+        if (instance != null)
+        {
+            instance.UpdatePlayerSprite();
+        }
         Debug.Log("Pipe speed reset to 3f");
     }
 }

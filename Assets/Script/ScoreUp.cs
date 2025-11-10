@@ -5,7 +5,7 @@ using UnityEngine;
 
 //public class ScoreUp : MonoBehaviour
 //{
-//    // Á¡¼ö È¹µæ ½Ã Áõ°¡½ÃÅ³ ¼Óµµ (¿¹: Åë°úÇÒ ¶§¸¶´Ù 0.1f¾¿ Áõ°¡)
+//    // ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å³ ï¿½Óµï¿½ (ï¿½ï¿½: ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 0.1fï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
 //    public float speedIncreasePerScore = 0.1f;
 
 //    private void OnTriggerEnter2D(Collider2D other)
@@ -21,7 +21,7 @@ public class ScoreUp : MonoBehaviour
     private AudioSource audioSource;
     public float speedIncreasePerScore = 0.3f;
 
-    // ÀÌ Á¡¼öÆÇÀÌ ÀÌ¹Ì Á¡¼ö¸¦ ¿Ã·È´ÂÁö È®ÀÎÇÏ´Â º¯¼ö
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·È´ï¿½ï¿½ï¿½ È®ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½
     private bool hasTriggered = false;
 
     void Start()
@@ -31,18 +31,20 @@ public class ScoreUp : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // ÇÃ·¹ÀÌ¾î°¡ ´ê¾Ò°í(&&) "¾ÆÁ÷ Á¡¼ö¸¦ ¿Ã¸° ÀûÀÌ ¾ø´Ù¸é"
+        // ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½ï¿½Ò°ï¿½(&&) "ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½"
         if (other.CompareTag("Player") && !hasTriggered)
         {
             audioSource.Play();
-            // 1. "Á¡¼ö ¿Ã¸²" »óÅÂ·Î Áï½Ã º¯°æ
+            // 1. "ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¸ï¿½" ï¿½ï¿½ï¿½Â·ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             hasTriggered = true;
 
-          
-            // 2. Á¡¼ö 1 Áõ°¡
+
+            // 2. ï¿½ï¿½ï¿½ï¿½ 1 ï¿½ï¿½ï¿½ï¿½
             Score.score++;
+            
+            // 3. ï¿½Óµï¿½ ï¿½ï¿½ï¿½ï¿½
+            Move.IncreaseSpeed(speedIncreasePerScore);
         }
-        // 3. ¼Óµµ Áõ°¡
-        Move.IncreaseSpeed(speedIncreasePerScore);
+        
     }
 }

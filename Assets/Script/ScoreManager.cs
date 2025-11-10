@@ -7,24 +7,18 @@ using System; // Convert.ToInt32를 위해 추가
 
 public class ScoreManager : MonoBehaviour
 {
-    // 오류 수정: 싱글톤 인스턴스 선언 추가
     public static ScoreManager Instance;
 
-    // Firestore 경로 상수를 사용합니다.
-    private const string APP_ID = "default-app-id"; // 현재 사용되지 않으나 유지
-    private const string RANKING_COLLECTION = "rankings";
+    // Firestore 경로
+    private const string USER_COLLECTION = "alphatestusers";
+    private const string RANKING_COLLECTION = "rankings_alphatest";
 
-    // 이전에 논의된 UI 참조 필드 추가
-    [Header("Best Score UI Reference")]
-    // 최고 점수를 표시할 TMP 컴포넌트를 Inspector에서 연결해야 합니다.
     public TextMeshProUGUI bestScoreTextUI;
-
-    // Inspector에서 연결할 컴포넌트들
-    [Header("Dependencies")]
     public Upgrader upgrader; // 업적 보상 지급 로직을 가진 Upgrader 스크립트
 
     // 현재 로그인된 학생 ID
-    private string currentStudentId;
+    private string currentUserID;
+    private string currentUserNickname;
     private FirebaseFirestore db;
 
     // 실시간 점수
@@ -45,21 +39,30 @@ public class ScoreManager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        // 2. 학번 로드 및 임시 ID 설정 (로그인 오류 방지 로직 복구)
-        // LoginManager에서 저장한 "CurrentStudentId" 키를 사용합니다.
-        currentStudentId = PlayerPrefs.GetString("CurrentStudentId", null);
-        if (string.IsNullOrEmpty(currentStudentId))
+        currentUserID = PlayerPrefs.GetString("CurrentID", null);
+        currentUserNickname = PlayerPrefs.GetString("CurrentNickname", null);
+
+        if (string.IsNullOrEmpty(currentUserID))
         {
             // 학번이 없으면 임시 ID를 설정하여 null 오류를 방지하고 디버깅을 돕습니다.
-            currentStudentId = "99990001";
-            Debug.LogWarning("[ScoreManager] 로그인된 학번 정보가 없어 임시 ID를 사용합니다.");
+            currentUserID = "99990001";
+            currentUserNickname = "임시닉네임";
+            Debug.LogWarning("[ScoreManager] 로그인된 정보가 없어 임시 ID를 사용합니다.");
         }
     }
 
     void Start()
     {
         // Firebase DefaultInstance 사용 시 별도 초기화 과정은 생략
-        db = FirebaseFirestore.DefaultInstance;
+        if (FirebaseManager.Instance != null)
+        {
+            db = FirebaseManager.Instance.db;
+        }
+        else
+        {
+            Debug.LogError("FirebaseManager 인스턴스를 찾을 수 없습니다. 점수 로드 실패.");
+            return;
+        }
 
         if (upgrader == null)
         {
@@ -74,10 +77,6 @@ public class ScoreManager : MonoBehaviour
         LoadAndDisplayBestScore();
     }
 
-    /// <summary>
-    /// PlayerPrefs에서 해당 학번의 최고 점수를 불러와 UI를 업데이트합니다.
-    /// 이 함수는 ScoreManager UI 통합을 위해 추가되었습니다.
-    /// </summary>
     public void LoadAndDisplayBestScore()
     {
         // 1. UI 컴포넌트가 연결되어 있는지 확인
@@ -88,24 +87,26 @@ public class ScoreManager : MonoBehaviour
         }
 
         // 2. PlayerPrefs에서 최고 점수를 불러옵니다. (빠른 로딩)
-        string key = GetBestScoreKey(currentStudentId);
+        string key = GetBestScoreKey(currentUserID);
         // bestScore 변수 대신 PlayerPrefs에서 바로 가져와 표시
         int localBestScore = PlayerPrefs.GetInt(key, 0);
 
         // 3. UI 갱신
         bestScoreTextUI.text = $"최고 점수: {localBestScore}";
-        Debug.Log($"[ScoreManager] ID {currentStudentId}의 로컬 최고 점수 로드 완료 및 UI 업데이트: {localBestScore}");
+        Debug.Log($"[ScoreManager] ID {currentUserID}의 로컬 최고 점수 로드 완료 및 UI 업데이트: {localBestScore}");
     }
 
-    /// <summary>
-    /// Firebase에서 해당 학생의 최고 점수 기록을 가져오고, 로컬 bestScore 변수를 업데이트합니다.
-    /// </summary>
+    // Firebase에서 해당 학생의 최고 점수 기록을 가져오고, 로컬 bestScore 변수를 업데이트합니다.
     private void LoadBestScore()
     {
-        if (string.IsNullOrEmpty(currentStudentId)) return; // 학번 없으면 로드 시도 안함
+        if (string.IsNullOrEmpty(currentUserID) || currentUserID == "99990001")
+        {
+            Debug.Log("[ScoreManager] 임시 ID이므로 Firebase에서 점수를 로드하지 않습니다.");
+            LoadAndDisplayBestScore();
+            return;
+        }
 
-        // 컬렉션 이름은 'rankings'를 사용하고, Document ID는 학번을 사용합니다.
-        DocumentReference docRef = db.Collection(RANKING_COLLECTION).Document(currentStudentId);
+        DocumentReference docRef = db.Collection(USER_COLLECTION).Document(currentUserID);
 
         docRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
         {
@@ -128,7 +129,7 @@ public class ScoreManager : MonoBehaviour
                     Debug.Log($"[ScoreManager] Firebase 최고 점수 로드 성공: {bestScore}");
 
                     // PlayerPrefs에 저장된 로컬 점수와 Firebase 점수를 비교하여 더 높은 점수를 사용
-                    string key = GetBestScoreKey(currentStudentId);
+                    string key = GetBestScoreKey(currentUserID);
                     int localScore = PlayerPrefs.GetInt(key, 0);
 
                     if (firebaseScore > localScore)
@@ -158,10 +159,8 @@ public class ScoreManager : MonoBehaviour
         });
     }
 
-    /// <summary>
-    /// 게임 플레이 중 점수를 추가하고, 최고 점수 갱신 및 업적 확인을 수행합니다.
-    /// 이 함수는 BirdJump.cs의 게임 오버 시 최종 점수를 전달받아 처리합니다.
-    /// </summary>
+    // 게임 플레이 중 점수를 추가하고, 최고 점수 갱신 및 업적 확인을 수행합니다.
+    // 이 함수는 BirdJump.cs의 게임 오버 시 최종 점수를 전달받아 처리합니다.
     public void AddScore(int amount)
     {
         currentScore = amount;
@@ -176,7 +175,7 @@ public class ScoreManager : MonoBehaviour
             UpdateFirebaseScore(bestScore);
 
             // 2. PlayerPrefs에 저장 (UI 로드와 동일한 키 사용)
-            string key = GetBestScoreKey(currentStudentId);
+            string key = GetBestScoreKey(currentUserID);
             PlayerPrefs.SetInt(key, bestScore);
             PlayerPrefs.Save();
 
@@ -199,35 +198,54 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Firebase에 최고 점수를 기록합니다. (랭킹 업데이트)
-    /// </summary>
+    // Firebase에 최고 점수를 기록합니다. (랭킹 업데이트)
     private void UpdateFirebaseScore(int newScore)
     {
-        if (string.IsNullOrEmpty(currentStudentId) || currentStudentId == "99990001")
+        if (string.IsNullOrEmpty(currentUserID) || currentUserID == "99990001")
         {
             Debug.LogWarning("임시 ID로는 Firebase에 점수를 기록하지 않습니다.");
             return;
         }
 
-        DocumentReference docRef = db.Collection(RANKING_COLLECTION).Document(currentStudentId);
-
-        Dictionary<string, object> data = new Dictionary<string, object>
+        DocumentReference userDocRef = db.Collection(USER_COLLECTION).Document(currentUserID);
+        Dictionary<string, object> userData = new Dictionary<string, object>
         {
             { "best_score", newScore },
-            { "student_id", currentStudentId }, // 랭킹 조회 시 필요
-            { "last_updated", FieldValue.ServerTimestamp }
+            { "last_score_update", FieldValue.ServerTimestamp }
         };
 
-        docRef.SetAsync(data, SetOptions.MergeAll).ContinueWithOnMainThread(task =>
+        userDocRef.SetAsync(userData, SetOptions.MergeAll).ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
-                Debug.LogError("Firebase 점수 업데이트 실패: " + task.Exception);
+                Debug.LogError($"메인 사용자 문서 점수 업데이트 실패: {task.Exception}");
             }
             else
             {
-                Debug.Log($"[ScoreManager] 최고 점수 Firebase 업데이트 성공: {newScore}");
+                Debug.Log($"[ScoreManager] 메인 사용자 문서({USER_COLLECTION}) 점수 업데이트 성공: {newScore}");
+            }
+        });
+        string currentNickname = PlayerPrefs.GetString("CurrentNickname", "알수없음");
+        DocumentReference rankingDocRef = db.Collection(RANKING_COLLECTION).Document(currentUserID);
+
+        Dictionary<string, object> rankingData = new Dictionary<string, object>
+        {
+            { "id", currentUserID },
+            { "nickname", currentNickname }, // 랭킹 조회 시 필요
+            { "best_score", newScore },
+            { "last_updated", FieldValue.ServerTimestamp }
+        };
+
+        // 랭킹 컬렉션에 ID를 문서 ID로 사용하여 기록 (필드 병합)
+        rankingDocRef.SetAsync(rankingData, SetOptions.MergeAll).ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted)
+            {
+                Debug.LogError($"Firebase 랭킹 점수 업데이트 실패: " + task.Exception);
+            }
+            else
+            {
+                Debug.Log($"[ScoreManager] 랭킹 컬렉션({RANKING_COLLECTION}) 점수 업데이트 성공: {newScore}");
             }
         });
     }

@@ -49,7 +49,7 @@ public class RankingManager : MonoBehaviour
         //디버그
         Debug.Log("LoadRanking 함수 실행됨.");
         // 'high_scores' 컬렉션에서 'score' 필드를 기준으로 내림차순 정렬 후 상위 10개만 가져오기
-        Query query = db.Collection("rankings").OrderByDescending("best_score").Limit(RANKING_COUNT);
+        Query query = db.Collection("rankings_alphatest").OrderByDescending("best_score").Limit(RANKING_COUNT);
 
         query.GetSnapshotAsync().ContinueWithOnMainThread(task =>
         {
@@ -80,7 +80,7 @@ public class RankingManager : MonoBehaviour
                 foreach (DocumentSnapshot documentSnapshot in snapshot.Documents)
                 {
                     // 문서에서 'student_id'과 'score' 필드 값을 가져옴
-                    string username = documentSnapshot.GetValue<string>("student_id");
+                    string username = documentSnapshot.GetValue<string>("nickname");
                     long score = documentSnapshot.GetValue<long>("best_score");
 
                     // TMP의 고정폭 폰트(Mono Font)를 사용하거나, 텍스트 정렬을 잘 활용하여 포맷합니다.
