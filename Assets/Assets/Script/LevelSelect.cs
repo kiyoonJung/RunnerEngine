@@ -55,7 +55,22 @@ public class LevelSelect : MonoBehaviour
     }
 
     public void SelectDifficulty(string difficulty)
-    {   
+    {
+        if (difficulty == "stage 2")
+        {
+            SceneManager.LoadScene("Play2 Scene");
+        }
+        else if (difficulty == "stage 1")
+        {
+            SceneManager.LoadScene("Play Scene");
+        }
+        else
+        {
+            // stage 3, 4 등 아직 씬이 없는 경우 기본 씬으로 보냅니다.
+            Debug.LogWarning("Loading default 'Play Scene' for: " + difficulty);
+            SceneManager.LoadScene("Play Scene");
+        }
+
         //씬 전환
         SceneManager.LoadScene("Play Scene");
         //난이도 정보

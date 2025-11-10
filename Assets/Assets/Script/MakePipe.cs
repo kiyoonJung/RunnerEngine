@@ -29,18 +29,33 @@ public class MakePipe : MonoBehaviour
 
     private float timer = 0;
     private float lastPipeY = 0f; 
-    private bool hasSpawnedFirstPipe = false; 
+    private bool hasSpawnedFirstPipe = false;
+
+    // 파이프 간격 일정을 위해 추가한 변수입니다. 원래대로 돌리려면 지우셔야해요
+    private float baseTimeDiff;
 
     void Start()
     {
         lastPipeY = (minY + maxY) / 2;
         hasSpawnedFirstPipe = false;
+
+        //추가한 부분입니다
+        baseTimeDiff = timeDiff;
     }
 
     void Update()
     {
+        // 파이프 간격이 멀어지는 현상을 방지하기 위해 추가한 부분입니다
+        // 현재 게임 속도를 가져옵니다. (Move.cs의 static 변수 사용)
+        float currentSpeed = Move.speed;
+        // 속도가 빠를수록 ratio는 1보다 작아집니다.
+        float speedRatio = Move.INITIAL_SPEED / currentSpeed;
+        // 속도가 2배 빨라지면 adjustedTimeDiff는 절반이 됩니다.
+        float adjustedTimeDiff = baseTimeDiff * speedRatio;
+        // 여기까지~~
+
         timer += Time.deltaTime;
-        if (timer > timeDiff)
+        if (timer > adjustedTimeDiff) // 수정했습니다 원래대로 돌리려면 djust -> timeDiff로 바꾸면 됩니다.
         {
             float randomY;
 

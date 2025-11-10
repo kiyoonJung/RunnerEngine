@@ -7,10 +7,10 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/main scene.unity
-    guid: f7f84ca8b49608744a9b4e3a4aee1573
+    guid: d60418afa74685b4a82b08772e966219
   - enabled: 1
     path: Assets/Scenes/Lobby Scene.unity
-    guid: 44eb6239e0c5622428696b000682f6a8
+    guid: f4cd733cd64d6e045b685cff93f82f9a
   - enabled: 1
     path: Assets/Scenes/LevelSelectScene.unity
     guid: 7da1e318b7c41da49b6d843cca449549
@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOverScene.unity
     guid: a502aeeeaab34ea46b0c642e74144b1a
+  - enabled: 1
+    path: Assets/Scenes/Setting Scene.unity
+    guid: 35a86f39d628dc346bc0ffe7c0f24247
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

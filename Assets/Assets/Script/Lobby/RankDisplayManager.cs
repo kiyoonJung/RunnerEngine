@@ -8,15 +8,11 @@ using System.Linq; // List<T>를 사용하기 위해 System.Linq 네임스페이스 추가
 
 public class RankDisplayManager : MonoBehaviour
 {
-    // Firestore 경로 상수 (ScoreManager와 동일)
-    private const string RANKING_COLLECTION = "rankings";
+    // Firestore 경로 상수 (ScoreManager와 동일하게 유지해야해요)
+    private const string RANKING_COLLECTION = "rankings_alphatest";
 
-    // UI 및 리소스 연결 필드
-    [Header("UI References")]
-    // 등급 이미지를 표시할 Image 컴포넌트를 Inspector에서 연결해야 합니다.
     public Image rankImage;
 
-    [Header("Rank Sprites (Size 4 required)")]
     // 랭크 등급별 스프라이트 배열입니다. (Inspector에서 순서대로 연결)
     // Element 0: Bronze (가장 낮은 등급)
     // Element 1: Silver
@@ -27,20 +23,27 @@ public class RankDisplayManager : MonoBehaviour
     public Sprite[] rankSprites = new Sprite[6];
 
     // 현재 로그인된 학생 ID 및 Firestore 인스턴스
-    private string currentStudentId;
+    private string currentUserID;
     private FirebaseFirestore db;
 
     // 초기화 및 학번 로드
     void Start()
     {
-        db = FirebaseFirestore.DefaultInstance;
+        if (FirebaseManager.Instance != null)
+        {
+            db = FirebaseManager.Instance.db;
+        }
+        else
+        {
+            db = FirebaseFirestore.DefaultInstance;
+        }
 
         // ScoreManager와 동일한 로직으로 학번 로드
-        currentStudentId = PlayerPrefs.GetString("CurrentStudentId", null);
-        if (string.IsNullOrEmpty(currentStudentId))
+        currentUserID = PlayerPrefs.GetString("CurrentID", null);
+        if (string.IsNullOrEmpty(currentUserID))
         {
             // 임시 ID 처리 (ScoreManager와 일관성 유지)
-            currentStudentId = "99990001";
+            currentUserID = "99990001";
             Debug.LogWarning("[RankDisplayManager] 로그인된 학번 정보가 없어 임시 ID를 사용합니다.");
             // 임시 ID는 랭킹을 조회할 수 없으므로, 로직을 중단합니다.
             rankImage.gameObject.SetActive(false);
@@ -90,7 +93,7 @@ public class RankDisplayManager : MonoBehaviour
                 DocumentSnapshot doc = rankedDocuments[i];
 
                 // Firestore 문서 ID가 현재 플레이어의 학번과 일치하는지 확인
-                if (doc.Id == currentStudentId)
+                if (doc.Id == currentUserID)
                 {
                     playerRank = i + 1; // 0번 인덱스는 1등
                     break;

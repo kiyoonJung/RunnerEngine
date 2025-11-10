@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Test_hi_01
   m_EditorClassIdentifier: 
   names:
-  - "\uC140\uB9AC\uC544"
+  - ???
   sentences:
   - "\uD14C\uC2A4\uD2B8\uC5D0 \uC624\uC2E0 \uAC83\uC744 \uD658\uC601\uD569\uB2C8\uB2E4."
-  - "\uC774\uBCA4\uD2B8\uB97C \uAF2D \uD655\uC778\uD574\uC8FC\uC138\uC694."
