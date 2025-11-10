@@ -7197,15 +7197,7 @@ MonoBehaviour:
   bannerPrefab: {fileID: 6131136904998607763, guid: 23ce30935bf17e546b8ca443b5054bfb, type: 3}
   detailPanel: {fileID: 1818001133}
   detailImageView: {fileID: 948593619}
-  events:
-  - id: 101
-    name: "\uC624\uD508\uAE30\uB150\uB7AD\uD0B9\uC774\uBCA4\uD2B8"
-    bannerImage: {fileID: 21300000, guid: e57bca8b7a360674dbd56cb54dfda08e, type: 3}
-    detailImage: {fileID: 21300000, guid: 8a55bd83ef765a54ea3a4adee1bef2a6, type: 3}
-  - id: 102
-    name: "\uC624\uD508\uAE30\uB150\uD50C\uB808\uC774\uC774\uBCA4\uD2B8"
-    bannerImage: {fileID: 21300000, guid: 2251fc294ef81e242812a994963a1fb3, type: 3}
-    detailImage: {fileID: 0}
+  events: []
 --- !u!4 &1450321109
 Transform:
   m_ObjectHideFlags: 0

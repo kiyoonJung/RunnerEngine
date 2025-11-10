@@ -58,7 +58,7 @@ public class GameOverDisplay : MonoBehaviour
     /// </summary>
     private int GetSafeBestScore()
     {
-        string studentId = PlayerPrefs.GetString("CurrentStudentId", "99990001");
+        string studentId = PlayerPrefs.GetString("CurrentID", "99990001");
         string key = $"BestScore_{studentId}";
         return PlayerPrefs.GetInt(key, 0);
     }

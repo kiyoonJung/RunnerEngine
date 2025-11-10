@@ -10,23 +10,17 @@ using System.Linq; // LINQ를 사용하기 위해 추가
 public class InventoryManager : MonoBehaviour
 {
     public static InventoryManager Instance { get; private set; }
-
-    [Header("Dependencies")]
     public HouseManager houseManager; // HouseManager 참조
-
-    // 인벤토리 데이터를 저장할 Firestore 인스턴스
     private FirebaseFirestore db;
-
     // 현재 사용자 ID
-    private string studentId;
+    private string currentUserID;
 
     // 아이템 소유 상태를 로컬에서 관리하는 캐시 (itemId, isOwned)
     private Dictionary<string, bool> ownedItemsCache = new Dictionary<string, bool>();
 
-    // Firestore 경로 상수
-    private const string APP_ID = "default-app-id";
-    private const string USERS_COLLECTION = "users";
-    private const string INVENTORY_COLLECTION = "inventory";
+    // Firestore 경로
+    private const string ALPHATEST_USERS_COLLECTION = "alphatestusers";
+    private const string INVENTORY_COLLECTION = "inventory"; //
 
     void Awake()
     {
@@ -44,13 +38,19 @@ public class InventoryManager : MonoBehaviour
 
     async void Start()
     {
-        db = FirebaseFirestore.DefaultInstance;
+        if (FirebaseManager.Instance != null)
+        {
+            db = FirebaseManager.Instance.db;
+        }
+        else
+        {
+            Debug.LogError("FirebaseManager 인스턴스를 찾을 수 없습니다. 인벤토리 로드 실패.");
+            return;
+        }
 
-        // PlayerPrefs에서 현재 로그인된 사용자 ID를 가져옵니다.
-        // LoginManager.cs에서 설정한 키와 일치해야 합니다.
-        studentId = PlayerPrefs.GetString("CurrentStudentId", null);
+        currentUserID = PlayerPrefs.GetString("CurrentID", null);
 
-        if (string.IsNullOrEmpty(studentId))
+        if (string.IsNullOrEmpty(currentUserID))
         {
             // 실제 게임에서는 로그인 씬으로 강제 이동해야 하지만, 여기서는 디버그 처리
             Debug.LogError("[Inventory] 학생 ID를 찾을 수 없습니다. 인벤토리 로드 실패.");
@@ -64,18 +64,15 @@ public class InventoryManager : MonoBehaviour
     // Firestore에서 현재 사용자의 인벤토리 데이터를 비동기적으로 로드합니다.
     public async Task LoadInventoryAsync()
     {
-        if (db == null || string.IsNullOrEmpty(studentId)) return;
+        if (db == null || string.IsNullOrEmpty(currentUserID)) return;
 
-        // Inventory 컬렉션 참조: /artifacts/{APP_ID}/users/{studentId}/inventory
-        CollectionReference inventoryRef = db.Collection("artifacts")
-                                             .Document(APP_ID)
-                                             .Collection(USERS_COLLECTION)
-                                             .Document(studentId)
-                                             .Collection(INVENTORY_COLLECTION);
+        CollectionReference inventoryRef = db.Collection(ALPHATEST_USERS_COLLECTION)
+                                            .Document(currentUserID)
+                                            .Collection(INVENTORY_COLLECTION);
 
         try
         {
-            Debug.Log($"[Inventory] 사용자 {studentId}의 인벤토리 로드 시작...");
+            Debug.Log($"[Inventory] 사용자 {currentUserID}의 인벤토리 로드 시작...");
 
             // 모든 인벤토리 문서를 가져옵니다.
             QuerySnapshot snapshot = await inventoryRef.GetSnapshotAsync();
@@ -106,7 +103,7 @@ public class InventoryManager : MonoBehaviour
     // MailManager.cs에서 호출됩니다.
     public async Task<bool> ClaimItem(string itemId)
     {
-        if (db == null || string.IsNullOrEmpty(studentId))
+        if (db == null || string.IsNullOrEmpty(currentUserID))
         {
             Debug.LogError("[Inventory] DB 또는 사용자 ID가 유효하지 않습니다.");
             return false;
@@ -117,25 +114,20 @@ public class InventoryManager : MonoBehaviour
             return false;
         }
 
-        // 1. 이미 소유 중인지 로컬 캐시에서 확인
+        // 이미 소유 중인지 확인
         if (ownedItemsCache.ContainsKey(itemId) && ownedItemsCache[itemId])
         {
             Debug.LogWarning($"[Inventory] 아이템 '{itemId}'는 이미 소유하고 있습니다. 획득 건너뜀.");
             return false;
         }
 
-        // 2. Firestore 문서 참조 (문서 ID = itemId)
-        DocumentReference itemDocRef = db.Collection("artifacts")
-                                        .Document(APP_ID)
-                                        .Collection(USERS_COLLECTION)
-                                        .Document(studentId)
-                                        .Collection(INVENTORY_COLLECTION)
-                                        .Document(itemId);
+        DocumentReference itemDocRef = db.Collection(ALPHATEST_USERS_COLLECTION)
+                                         .Document(currentUserID)
+                                         .Collection(INVENTORY_COLLECTION)
+                                         .Document(itemId);
 
         try
         {
-            // 3. Firestore에 아이템 소유 기록 (새 문서 생성)
-            // 빈 딕셔너리를 사용하여 문서 ID만으로 소유 여부를 기록합니다.
             Dictionary<string, object> itemData = new Dictionary<string, object>
             {
                 { "obtained_time", FieldValue.ServerTimestamp }

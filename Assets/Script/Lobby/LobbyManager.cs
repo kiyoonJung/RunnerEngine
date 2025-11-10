@@ -20,6 +20,7 @@ public class LobbyManager : MonoBehaviour
 
     private FirebaseFirestore db;
     private string currentPlayerNickname;
+    private string currentUserID;
     public Image lobbyProfileImage;
     public List<ProfileData> allProfilesData;
 
@@ -64,9 +65,26 @@ public class LobbyManager : MonoBehaviour
     void Start()
     {
         // 1. 로그인 닉네임 불러오기
-        string CurrentStudentId = PlayerPrefs.GetString("CurrentStudentId", "Guest");
-        currentPlayerNickname = CurrentStudentId;
-        DisplayProfile(CurrentStudentId);
+        //string loadedNickname = PlayerPrefs.GetString("CurrentNickname", "Guest");
+        //currentPlayerNickname = loadedNickname;
+        //DisplayProfile(loadedNickname);
+        //InitializeFirebaseAndLoadProfile();
+        string loadedNickname = PlayerPrefs.GetString("CurrentNickname", string.Empty);
+        string loadedUserID = PlayerPrefs.GetString("CurrentID", string.Empty);
+
+        // 유저 ID가 없거나 닉네임이 없으면 게스트로 처리
+        if (string.IsNullOrEmpty(loadedNickname) || string.IsNullOrEmpty(loadedUserID))
+        {
+            currentPlayerNickname = "Guest";
+            currentUserID = "Guest_ID"; // 유효하지 않은 ID
+            Debug.LogWarning("[LobbyManager] 저장된 닉네임 또는 유저 ID 정보가 없어 'Guest'로 설정합니다. Firebase 로드를 건너뜁니다.");
+        }
+        else
+        {
+            currentPlayerNickname = loadedNickname;
+            currentUserID = loadedUserID;
+        }
+        DisplayProfile(currentPlayerNickname);
         InitializeFirebaseAndLoadProfile();
 
         // 2. 캐릭터 움직임 초기화
@@ -107,9 +125,9 @@ public class LobbyManager : MonoBehaviour
             db = FirebaseManager.Instance.db;
 
             // 2. 닉네임이 Guest가 아닐 때만 프로필 이미지를 Firestore에서 로드합니다.
-            if (currentPlayerNickname != "Guest")
+            if (currentUserID != "Guest_ID" && !string.IsNullOrEmpty(currentUserID))
             {
-                LoadProfileImageFromFirestore(currentPlayerNickname);
+                LoadProfileImageFromFirestore(currentUserID);
             }
             else
             {
@@ -121,16 +139,16 @@ public class LobbyManager : MonoBehaviour
             Debug.LogError("FirebaseManager 인스턴스 또는 Firestore DB를 찾을 수 없습니다. 프로필 이미지 로드 불가.");
         }
     }
-    private void LoadProfileImageFromFirestore(string nickname)
+    private void LoadProfileImageFromFirestore(string userId)
     {
-        if (db == null || string.IsNullOrEmpty(nickname) || lobbyProfileImage == null)
+        if (db == null || string.IsNullOrEmpty(userId) || lobbyProfileImage == null)
         {
             Debug.LogWarning("DB 연결, 닉네임, 또는 로비 이미지 연결 상태 불량으로 프로필 로드 스킵.");
             return;
         }
 
         // 'users/{nickname}' 문서 참조
-        DocumentReference userDocRef = db.Collection("users").Document(nickname);
+        DocumentReference userDocRef = db.Collection("alphatestusers").Document(userId);
 
         userDocRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
         {
@@ -169,7 +187,7 @@ public class LobbyManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning($"사용자 문서 (users/{nickname})가 Firestore에 존재하지 않습니다. 프로필을 로드할 수 없습니다.");
+                Debug.LogWarning($"사용자 문서 (users/{userId})가 Firestore에 존재하지 않습니다. 프로필을 로드할 수 없습니다.");
             }
         });
     }

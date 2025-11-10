@@ -55,10 +55,10 @@ public class ProfileSelectManager : MonoBehaviour
             selectButton.interactable = false;
         }
         // 현재 사용자 닉네임 로드
-        currentPlayerNickname = PlayerPrefs.GetString("CurrentStudentId", null);
+        currentPlayerNickname = PlayerPrefs.GetString("CurrentID", null);
         if (string.IsNullOrEmpty(currentPlayerNickname))
         {
-            Debug.LogError("PlayerPrefs에 저장된 'CurrentStudentId' (닉네임)이 없습니다. 로그인 상태를 확인하세요.");
+            Debug.LogError("PlayerPrefs에 저장된 'CurrentID' (사용자ID)이 없습니다. 로그인 상태를 확인하세요.");
             selectButton.interactable = false;
         }
 
@@ -173,7 +173,7 @@ public class ProfileSelectManager : MonoBehaviour
     private void SaveProfileSelectionToFirestore(string profileName)
     {
         // 사용자 문서 (users/{nickname})에 '현재 사용 프로필 이름' 기록
-        DocumentReference userDocRef = db.Collection("users").Document(currentPlayerNickname);
+        DocumentReference userDocRef = db.Collection("alphatestusers").Document(currentPlayerNickname);
 
         Dictionary<string, object> userData = new Dictionary<string, object>
         {
