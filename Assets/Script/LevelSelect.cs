@@ -18,7 +18,7 @@ public class LevelSelect : MonoBehaviour
     void Start()
     {
         
-        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 2);
 
         if (unlockedLevel >= 2)
         {
@@ -71,8 +71,7 @@ public class LevelSelect : MonoBehaviour
             SceneManager.LoadScene("Play Scene");
         }
 
-        //씬 전환
-        SceneManager.LoadScene("Play Scene");
+      
         //난이도 정보
         GameManager.selectedDifficulty = difficulty;
         //파이어베이스 접근

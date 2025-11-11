@@ -11153,7 +11153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -200, y: 0}
+  m_AnchoredPosition: {x: 0.000015259, y: 0}
   m_SizeDelta: {x: 2200, y: 1800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1206110536
@@ -11169,7 +11169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2264151, g: 0.2264151, b: 0.2264151, a: 0.36078432}
+  m_Color: {r: 0.16233727, g: 0.15690637, b: 0.8113208, a: 0.16862746}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -22138,9 +22138,8 @@ MonoBehaviour:
   obstacleContainer: {fileID: 2128442161}
   spawnInterval: 2
   spawnXPosition: 10
-  jellyfishMinY: -3
-  jellyfishMaxY: 5
-  minJellyfishYDifference: 3
+  minY: -3
+  maxY: 5
   obstacleLifetime: 10
 --- !u!4 &2128442161
 Transform:

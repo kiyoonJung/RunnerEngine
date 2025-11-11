@@ -19,18 +19,6 @@ public class Move : MonoBehaviour
     private static SpriteRenderer playerSpriteRenderer;
     private static Sprite baseSprite; // 기본 스프라이트 저장
 
-    // 색상 변경 관리 및 변수 설정 
-    private static readonly float COLOR_CHANGE_STEP = 5f;
-    // 속도 단계별로 적용할 색상 배열 (원하는 색상으로 설정 가능)
-    private static readonly Color[] SPEED_COLORS = new Color[]
-    {
-        Color.red,       // 4f ~ 5.9f
-        Color.magenta,   // 6f ~ 7.9f
-        Color.yellow,    // 8f ~ 9.9f
-        Color.cyan       // 10f ~ 11.9f (���� ��ȯ)
-    };
-
-    private static int currentColorIndex = 0;
 
     // -------------------------------------
 
@@ -98,7 +86,6 @@ public class Move : MonoBehaviour
         {
             speedIndicatorUI.SetActive(true);
             uiShown = true;
-            UpdateColorBasedOnSpeed();
         }
         // 초기화 시 스프라이트 상태 업데이트
         UpdatePlayerSprite();
@@ -135,26 +122,7 @@ public class Move : MonoBehaviour
         }
     }
 
-    // 속도에 따른 이펙트 출력(ui임)
-    private static void UpdateColorBasedOnSpeed()
-    {
-        if (speedIndicatorImage == null || !uiShown) return;
-        // ACTIVATION_SPEED 미만이면 색 업데이트
-        if (speed < ACTIVATION_SPEED) return;
-        int newIndex = Mathf.FloorToInt((speed - ACTIVATION_SPEED) / COLOR_CHANGE_STEP);
-        //배열 크기 넘어가지 않게 해주는 연산
-        int colorArrayLength = SPEED_COLORS.Length;
-        int targetColorIndex = newIndex % colorArrayLength;
-
-
-        // 현재 인덱스랑 다르면 색 바꾸기
-        if (targetColorIndex != currentColorIndex)
-        {
-            currentColorIndex = targetColorIndex;
-            speedIndicatorImage.color = SPEED_COLORS[currentColorIndex];
-            Debug.Log($"Speed Color Changed to Index: {currentColorIndex}, Color: {SPEED_COLORS[currentColorIndex]}");
-        }
-    }
+    
 
     // --- 애니메이터를 리스트에 등록하는 함수 ---
     public static void RegisterAnimator(SyncAnimationToGameSpeed animator)
@@ -187,13 +155,12 @@ public class Move : MonoBehaviour
             {
                 speedIndicatorUI.SetActive(true);
                 uiShown = true;
-                UpdateColorBasedOnSpeed();
+      
                 Debug.Log($"Speed ({ACTIVATION_SPEED}f) reached! Indicator UI displayed.");
             }
         }
         if (uiShown)
         {
-            UpdateColorBasedOnSpeed();
         }
         // --- 모든 애니메이터 속도 업데이트 ---
         foreach (var anim in syncedAnimators)
@@ -216,7 +183,6 @@ public class Move : MonoBehaviour
         {
             speedIndicatorUI.SetActive(false);
             uiShown = false;
-            currentColorIndex = 0;
         }
 
         // --- 모든 애니메이터 속도 리셋 ---
