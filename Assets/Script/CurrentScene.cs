@@ -18,16 +18,4 @@ public class CurrentScene : MonoBehaviour
 
     }
 
-
-
-    // Update is called once per frame
-
-    void Update()
-
-    {
-
-
-
-    }
-
 }

@@ -11,11 +11,11 @@ using UnityEngine.UI;
 public class LobbyManager : MonoBehaviour
 {
     [Header("UI Components")]
-    // 우측 상단 프로필 영역에 연결할 TextMeshProUGUI
     public TextMeshProUGUI profileNicknameText;
-    // 이벤트 관리 컴포넌트
+    public TextMeshProUGUI profileLevelText;
+    public TextMeshProUGUI profileGoldText;
+
     public EventManager eventManager;
-    // 우편함 관리 스크립트를
     public MailManager mailManager;
 
     private FirebaseFirestore db;
@@ -64,11 +64,6 @@ public class LobbyManager : MonoBehaviour
 
     void Start()
     {
-        // 1. 로그인 닉네임 불러오기
-        //string loadedNickname = PlayerPrefs.GetString("CurrentNickname", "Guest");
-        //currentPlayerNickname = loadedNickname;
-        //DisplayProfile(loadedNickname);
-        //InitializeFirebaseAndLoadProfile();
         string loadedNickname = PlayerPrefs.GetString("CurrentNickname", string.Empty);
         string loadedUserID = PlayerPrefs.GetString("CurrentID", string.Empty);
 
@@ -128,10 +123,12 @@ public class LobbyManager : MonoBehaviour
             if (currentUserID != "Guest_ID" && !string.IsNullOrEmpty(currentUserID))
             {
                 LoadProfileImageFromFirestore(currentUserID);
+                LoadPlayerStatsFromFirestore(currentUserID);
             }
             else
             {
                 Debug.LogWarning("게스트 모드이므로 Firestore 프로필 로드를 건너뜁니다.");
+                DisplayLevelAndGold(1, 0);//게스트일땐 레벨1,골드0
             }
         }
         else
@@ -147,7 +144,6 @@ public class LobbyManager : MonoBehaviour
             return;
         }
 
-        // 'users/{nickname}' 문서 참조
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(userId);
 
         userDocRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
@@ -190,6 +186,71 @@ public class LobbyManager : MonoBehaviour
                 Debug.LogWarning($"사용자 문서 (users/{userId})가 Firestore에 존재하지 않습니다. 프로필을 로드할 수 없습니다.");
             }
         });
+    }
+
+    private async void LoadPlayerStatsFromFirestore(string userId)
+    {
+        if (db == null || string.IsNullOrEmpty(userId))
+        {
+            Debug.LogWarning("[Stats] DB 연결 상태 불량 또는 userId 없음. 스탯 로드 스킵.");
+            return;
+        }
+
+        DocumentReference userDocRef = db.Collection("alphatestusers").Document(userId);
+
+        try
+        {
+            DocumentSnapshot snapshot = await userDocRef.GetSnapshotAsync();
+
+            int level = 1;
+            int gold = 0;
+
+            if (snapshot.Exists)
+            {
+                if (snapshot.TryGetValue("level", out object levelObj))
+                {
+                    level = System.Convert.ToInt32(levelObj);
+                }
+                if (snapshot.TryGetValue("gold", out object goldObj))
+                {
+                    gold = System.Convert.ToInt32(goldObj);
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"[Stats] 사용자 문서 ({userId})가 Firestore에 존재하지 않습니다. 기본값 (Lv.1, 0 Gold)으로 설정합니다.");
+            }
+            DisplayLevelAndGold(level, gold);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"[Stats] Firestore 스탯 로드 실패: {e.Message}");
+            DisplayLevelAndGold(1, 0);
+        }
+    }
+
+    // 레벨과 골드를 실제로 UI에 출력하는 함수
+    private void DisplayLevelAndGold(int level, int gold)
+    {
+        if (profileLevelText != null)
+        {
+            profileLevelText.text = $"Lv.{level}";
+        }
+        else
+        {
+            Debug.LogError("profileLevelText가 LobbyManager에 연결되지 않았습니다.");
+        }
+
+        if (profileGoldText != null)
+        {
+            profileGoldText.text = gold.ToString("N0");
+        }
+        else
+        {
+            Debug.LogError("profileGoldText가 LobbyManager에 연결되지 않았습니다.");
+        }
+
+        Debug.Log($"[Profile Stats] Level: {level}, Gold: {gold} 표시 완료.");
     }
 
     void Update()

@@ -56,22 +56,56 @@ public class LevelSelect : MonoBehaviour
 
     public void SelectDifficulty(string difficulty)
     {
+        float multiplier = 1.0f;
+
+        // 초기값을 'easy' 또는 'stage1'로 통일하여 ScoreManager에서 기본 필드("best_score")를 사용하도록 유도합니다.
+        string scoreModeKey = "easy";
+
         if (difficulty == "stage 2")
         {
+            multiplier = 1.5f;
+            scoreModeKey = "stage2";
+
+            PlayerPrefs.SetString("CurrentDifficultyKey", difficulty);
+            PlayerPrefs.SetFloat("CurrentDifficultyMultiplier", multiplier);
+
+            PlayerPrefs.SetString("CurrentScoreMode", scoreModeKey);
+            PlayerPrefs.Save();
+
             SceneManager.LoadScene("Play2 Scene");
         }
         else if (difficulty == "stage 1")
         {
+            multiplier = 1.0f;
+            scoreModeKey = "easy"; // ScoreManager에서 'best_score' 필드를 사용하도록 'easy'로 설정
+
+            PlayerPrefs.SetString("CurrentDifficultyKey", difficulty);
+            PlayerPrefs.SetFloat("CurrentDifficultyMultiplier", multiplier);
+
+            PlayerPrefs.SetString("CurrentScoreMode", scoreModeKey);
+            PlayerPrefs.Save();
+
             SceneManager.LoadScene("Play Scene");
         }
         else
         {
             // stage 3, 4 등 아직 씬이 없는 경우 기본 씬으로 보냅니다.
             Debug.LogWarning("Loading default 'Play Scene' for: " + difficulty);
+
+            scoreModeKey = "easy"; // 미정 난이도도 기본 필드를 사용하도록 설정
+
+            PlayerPrefs.SetString("CurrentDifficultyKey", difficulty);
+            PlayerPrefs.SetFloat("CurrentDifficultyMultiplier", multiplier);
+            PlayerPrefs.SetString("CurrentScoreMode", scoreModeKey);
+            PlayerPrefs.Save();
+
             SceneManager.LoadScene("Play Scene");
         }
 
-      
+        PlayerPrefs.SetString("CurrentScoreMode", scoreModeKey);
+        PlayerPrefs.SetFloat("CurrentDifficultyMultiplier", multiplier);
+
+
         //난이도 정보
         GameManager.selectedDifficulty = difficulty;
         //파이어베이스 접근

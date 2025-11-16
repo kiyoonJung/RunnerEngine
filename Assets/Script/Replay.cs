@@ -5,6 +5,6 @@ public class Replay : MonoBehaviour
 {
     public void ReplayGame()
     {
-        SceneManager.LoadScene("Play Scene");
+        SceneManager.LoadScene("LevelSelectScene");
     }
 }
