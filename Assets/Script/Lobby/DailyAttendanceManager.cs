@@ -27,17 +27,17 @@ public class DailyAttendanceManager : MonoBehaviour
     // 현재 상태 (클래스 내부에서 관리)
     private int currentDayToClaim = 1; // 현재 받아야 할 일차
     private DateTime lastClaimDate = DateTime.MinValue; // 마지막으로 보상을 받은 날짜 (서버 시간 기준)
-
+    private bool isClaiming = false;
     // 보상 데이터 정의
     private static readonly Dictionary<int, (string type, int amount)> Rewards =
         new Dictionary<int, (string type, int amount)>
     {
-        { 1, ("Gold", 100) },
-        { 2, ("Gold", 200) },
-        { 3, ("Diamond", 5) },
-        { 4, ("Gold", 300) },
-        { 5, ("Gold", 500) },
-        { 6, ("Diamond", 10) },
+        { 1, ("gold", 100) },
+        { 2, ("gold", 200) },
+        { 3, ("diamond", 5) },
+        { 4, ("gold", 300) },
+        { 5, ("gold", 500) },
+        { 6, ("diamond", 10) },
         { 7, ("Character", 1) } // 7일차는 캐릭터 (보상 지급 로직 별도 처리 필요)
     };
 
@@ -102,20 +102,63 @@ public class DailyAttendanceManager : MonoBehaviour
             if (snapshot.TryGetValue(AttendanceDayToClaimKey, out object dayObj))
             {
                 currentDayToClaim = System.Convert.ToInt32(dayObj);
-                // 1~7 범위 보장 (혹시 모를 오류 대비)
                 if (currentDayToClaim < 1 || currentDayToClaim > 7) currentDayToClaim = 1;
+            }
+            else
+            {
+                // 출석 일차 필드가 없는 기존 유저: 1일차로 초기화 및 병합
+                currentDayToClaim = 1;
+                Dictionary<string, object> attendanceOnlyMerge = new Dictionary<string, object>
+                {
+                    { AttendanceDayToClaimKey, 1 }
+                };
+                await userDocRef.SetAsync(attendanceOnlyMerge, SetOptions.MergeAll);
+            }
+
+            Dictionary<string, object> resourcesToMerge = new Dictionary<string, object>();
+            object temp;
+
+            if (!snapshot.TryGetValue(GoldKey, out temp))
+            {
+                resourcesToMerge.Add(GoldKey, 0);
+            }
+            if (!snapshot.TryGetValue(DiamondKey, out temp))
+            {
+                resourcesToMerge.Add(DiamondKey, 0);
+            }
+
+            // 필드가 하나라도 빠져있다면 0으로 초기화 병합
+            if (resourcesToMerge.Count > 0)
+            {
+                await userDocRef.SetAsync(resourcesToMerge, SetOptions.MergeAll);
+                Debug.Log("[로드] 기존 유저에게 누락된 Gold/Diamond 필드를 0으로 초기화했습니다.");
             }
         }
         else
         {
-            Debug.LogError("사용자 문서가 존재하지 않습니다.");
+            currentDayToClaim = 1;
+            await SaveInitialAttendanceDataAsync();
+            Debug.Log("신규 유저입니다. 출석 데이터 1일차로 초기 저장.");
         }
     }
 
-    // 서버 시간을 기준으로 날짜가 바뀌었는지 확인하고, 출석 일차를 업데이트합니다.
+    // 초기 출석 데이터 저장을 위한 새로운 보조 함수
+    private async Task SaveInitialAttendanceDataAsync()
+    {
+        DocumentReference userDocRef = db.Collection("alphatestusers").Document(currentUserId);
+        Dictionary<string, object> initialData = new Dictionary<string, object>
+        {
+            { AttendanceDayToClaimKey, 1 },
+            { GoldKey, 0 },
+            { DiamondKey, 0 }
+        };
+
+        await userDocRef.SetAsync(initialData, SetOptions.MergeAll);
+    }
+
     private async Task CheckDailyResetAsync()
     {
-        // 1. 서버 시간 가져오기 (가장 정확한 방법)
+        // 1. 서버 시간 가져오기
         DateTime serverTime = await GetServerTimeAsync();
         if (serverTime == DateTime.MinValue) return;
 
@@ -145,51 +188,61 @@ public class DailyAttendanceManager : MonoBehaviour
         }
     }
 
-    // UI 버튼 클릭 시 호출됩니다.
-    // <param name="day">UI 버튼에 연결된 출석 일차 (1~7)</param>
     public async void OnClaimRewardClicked(int day)
     {
-        if (day != currentDayToClaim)
+        // 중복 호출 방지 플래그 확인
+        if (isClaiming)
         {
-            Debug.LogWarning($"[출석] {day}일차는 청구할 수 없습니다. 현재 청구 가능한 일차: {currentDayToClaim}일차");
+            Debug.LogWarning("[청구차단] 이미 보상 청구 로직이 실행 중입니다. 중복 호출 차단.");
             return;
         }
-
-        if (lastClaimDate == DateTime.Today.Date) // 로컬 시간으로 간단히 오늘 청구 여부 재확인
+        isClaiming = true; // 플래그 설정
+        try
         {
-            Debug.LogWarning("[출석] 오늘 보상은 이미 청구했습니다.");
-            return;
+            Debug.Log($"[청구] OnClaimRewardClicked({day}) 함수 실행 시작. 현재 청구 일차: {currentDayToClaim}");
+
+            // 기존 리스너 제거 및 버튼 비활성화 로직 유지
+            DailyRewardItem clickedItem = rewardItems[day - 1];
+            clickedItem.claimButton.onClick.RemoveAllListeners();
+            clickedItem.claimButton.interactable = false;
+
+            if (day != currentDayToClaim)
+            {
+                Debug.LogWarning($"[출석] {day}일차는 청구할 수 없습니다...");
+                return;
+            }
+            if (lastClaimDate == DateTime.Today.Date)
+            {
+                Debug.LogWarning("[출석] 오늘 보상은 이미 청구했습니다...");
+                return;
+            }
+            await GiveRewardToUser(day);
+            // 2. DB에 출석 정보 업데이트
+            int nextDay = (currentDayToClaim % 7) + 1;
+            await SaveAttendanceDataAsync(DateTime.Today.Date, nextDay);
+
+            currentDayToClaim = nextDay;
+            lastClaimDate = DateTime.Today.Date;
+            UpdateAttendanceUI();
+
+            Debug.Log($"[출석] {day}일차 보상을 성공적으로 청구하고 다음 일차({nextDay}일차)를 준비합니다.");
         }
-
-        // 1. 보상 지급 처리
-        GiveRewardToUser(day);
-
-        // 2. DB에 출석 정보 업데이트
-        int nextDay = (currentDayToClaim % 7) + 1; // 7일차 -> 1일차로 순환
-
-        await SaveAttendanceDataAsync(DateTime.Today.Date, nextDay); // 다음 일차 저장
-
-        // 3. 내부 상태 업데이트 및 UI 갱신
-        currentDayToClaim = nextDay;
-        lastClaimDate = DateTime.Today.Date; // 로컬 시간으로 일단 업데이트 (서버 시간을 기준으로 비교하므로 안전함)
-        UpdateAttendanceUI();
-
-        Debug.Log($"[출석] {day}일차 보상을 성공적으로 청구하고 다음 일차({nextDay}일차)를 준비합니다.");
+        finally
+        {
+            isClaiming = false;
+        }
     }
-
-    // 보상 지급 및 DB 저장 로직
-
-    // 일차에 따라 보상을 지급하고, Firestore의 골드/다이아몬드를 업데이트합니다.
-    private async void GiveRewardToUser(int day)
+    private async Task GiveRewardToUser(int day)
     {
         if (!Rewards.ContainsKey(day)) return;
 
         (string type, int amount) reward = Rewards[day];
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(currentUserId);
+        Debug.Log($"[보상결정] Rewards[{day}]에서 조회된 실제 금액: {reward.amount}");
 
-        if (reward.type == "Gold" || reward.type == "Diamond")
+        if (reward.type == "gold" || reward.type == "diamond")
         {
-            string fieldKey = reward.type == "Gold" ? GoldKey : DiamondKey;
+            string fieldKey = reward.type == "gold" ? GoldKey : DiamondKey;
 
             // Increment를 사용하여 현재 값을 읽지 않고도 안전하게 증가시킬 수 있습니다.
             Dictionary<string, object> rewardUpdate = new Dictionary<string, object>
@@ -200,8 +253,9 @@ public class DailyAttendanceManager : MonoBehaviour
             await userDocRef.SetAsync(rewardUpdate, SetOptions.MergeAll);
 
             // 우편함스크립트 나중에 연결할게융
-            // MailboxManager.Instance.SendMail("출석 보상", $"{day}일차 보상: {reward.type} x {reward.amount}", reward.amount, reward.type);
+            // MailboxManager.Instance.SendMail;
             Debug.Log($"[보상] 우편함(임시)으로 {reward.type} {reward.amount} 지급 완료.");
+            await RefreshLobbyStats();
         }
         else if (reward.type == "Character")
         {
@@ -209,7 +263,20 @@ public class DailyAttendanceManager : MonoBehaviour
             Debug.Log($"[보상] 7일차 특별 보상: 캐릭터 지급 로직을 구현해야 합니다.");
         }
     }
+    private async Task RefreshLobbyStats()
+    {
+        LobbyManager lobbyManager = FindFirstObjectByType<LobbyManager>();
 
+        if (lobbyManager != null)
+        {
+            await lobbyManager.LoadPlayerStatsFromFirestore(currentUserId);
+            Debug.Log("[Lobby Refresh] 보상 지급 후 로비 스탯 갱신 완료.");
+        }
+        else
+        {
+            Debug.LogError("LobbyManager를 찾을 수 없습니다. 로비 갱신 실패.");
+        }
+    }
     // 출석 관련 데이터를 Firestore에 저장
     private async Task SaveAttendanceDataAsync(DateTime lastClaimDate, int nextDayToClaim)
     {
@@ -256,12 +323,7 @@ public class DailyAttendanceManager : MonoBehaviour
         if (currentStreak == 0 && currentDayToClaim == 1 && lastClaimDate == DateTime.MinValue)
         {
             // 아직 출석을 한 번도 안 했을 경우
-            streakText.text = $"첫 출석을 기다립니다!";
-        }
-        else if (currentStreak == 0 && currentDayToClaim == 1)
-        {
-            // 7일차 보상을 받고 새로 1일차를 준비할 경우
-            streakText.text = $"7일 출석 완료! 새로운 1일차!";
+            streakText.text = $"1일차 출석입니다!";
         }
         else
         {
@@ -274,71 +336,59 @@ public class DailyAttendanceManager : MonoBehaviour
             int day = i + 1;
             DailyRewardItem item = rewardItems[i];
 
-            // 보상 정보 설정 (여기서는 생략하고 클릭 이벤트만)
-
-            // 버튼 클릭 이벤트 설정 (UnityEvent를 통해 Inspector에서 연결하는 것이 일반적)
-            item.claimButton.onClick.RemoveAllListeners();
-            item.claimButton.onClick.AddListener(() => OnClaimRewardClicked(day));
+            if (item.claimButton != null) // null 체크 추가
+            {
+                item.claimButton.onClick.RemoveAllListeners();
+            }
 
             if (day < currentDayToClaim)
             {
                 // 이미 받은 보상 (완료 표시)
-                item.SetState(RewardState.Claimed);
+                item.SetState(DailyRewardItem.RewardState.Claimed);
             }
             else if (day == currentDayToClaim)
             {
-                // 오늘 받을 보상 (활성화)
-                if (lastClaimDate == DateTime.Today.Date)
+                // 현재 청구 가능 일차
+                if (lastClaimDate.Date == DateTime.Today.Date)
                 {
-                    // 오늘 이미 청구했으면 Claimed로 표시
-                    item.SetState(RewardState.Claimed);
+                    // 오늘 청구를 완료했으므로, 다음 일차(currentDayToClaim)는 Locked로 처리합니다.
+                    item.SetState(DailyRewardItem.RewardState.Locked);
+
                 }
                 else
                 {
-                    // 오늘 청구 가능
-                    item.SetState(RewardState.Available);
+                    if (item.claimButton != null)
+                    {
+                        item.claimButton.onClick.AddListener(() => OnClaimRewardClicked(day));
+                    }
+                    item.SetState(DailyRewardItem.RewardState.Available);
                 }
             }
-            else
+            else 
             {
                 // 아직 받을 수 없는 미래의 보상 (비활성화)
-                item.SetState(RewardState.Locked);
+                item.SetState(DailyRewardItem.RewardState.Locked);
             }
         }
     }
-}
-
-// 보상 UI 아이템 관리를 위한 별도 스크립트 (DailyRewardItem.cs)
-
-public enum RewardState { Locked, Available, Claimed }
-
-[System.Serializable]
-public class DailyRewardItem : MonoBehaviour
-{
-    // Inspector에서 각 보상 슬롯에 연결
-    public Button claimButton;
-    public Image claimedImage; // 이미 보상을 받았음을 표시하는 이미지
-    public GameObject lockedOverlay; // 잠금 상태를 표시하는 오브젝트
-
-    public void SetState(RewardState state)
+    public void OpenAttendanceUI()
     {
-        switch (state)
+        // 이미 열려있다면 중복 호출을 막을 수 있습니다.
+        if (dailyRewardPanel != null && !dailyRewardPanel.activeSelf)
         {
-            case RewardState.Locked:
-                claimButton.interactable = false;
-                claimedImage.gameObject.SetActive(false);
-                if (lockedOverlay != null) lockedOverlay.SetActive(true);
-                break;
-            case RewardState.Available:
-                claimButton.interactable = true; // 클릭 가능
-                claimedImage.gameObject.SetActive(false);
-                if (lockedOverlay != null) lockedOverlay.SetActive(false);
-                break;
-            case RewardState.Claimed:
-                claimButton.interactable = false; // 클릭 불가능
-                claimedImage.gameObject.SetActive(true); // 완료 표시
-                if (lockedOverlay != null) lockedOverlay.SetActive(false);
-                break;
+            dailyRewardPanel.SetActive(true);
+            // 패널을 열 때 최신 상태로 UI를 갱신합니다.
+            UpdateAttendanceUI();
+            Debug.Log("[UI] 출석 보상 패널을 열었습니다.");
+        }
+    }
+    public void CloseAttendanceUI()
+    {
+        // 이미 닫혀있다면 중복 호출을 막을 수 있습니다.
+        if (dailyRewardPanel != null && dailyRewardPanel.activeSelf)
+        {
+            dailyRewardPanel.SetActive(false);
+            Debug.Log("[UI] 출석 보상 패널을 닫았습니다.");
         }
     }
 }

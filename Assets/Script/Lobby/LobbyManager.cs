@@ -7,16 +7,18 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
+using System.Threading.Tasks;
 public class LobbyManager : MonoBehaviour
 {
     [Header("UI Components")]
     public TextMeshProUGUI profileNicknameText;
     public TextMeshProUGUI profileLevelText;
     public TextMeshProUGUI profileGoldText;
+    public TextMeshProUGUI profileDiamondText;
 
     public EventManager eventManager;
     public MailManager mailManager;
+    public DailyAttendanceManager attendanceManager;
 
     private FirebaseFirestore db;
     private string currentPlayerNickname;
@@ -62,7 +64,7 @@ public class LobbyManager : MonoBehaviour
 
 
 
-    void Start()
+    async void Start()
     {
         string loadedNickname = PlayerPrefs.GetString("CurrentNickname", string.Empty);
         string loadedUserID = PlayerPrefs.GetString("CurrentID", string.Empty);
@@ -80,7 +82,7 @@ public class LobbyManager : MonoBehaviour
             currentUserID = loadedUserID;
         }
         DisplayProfile(currentPlayerNickname);
-        InitializeFirebaseAndLoadProfile();
+        await InitializeFirebaseAndLoadProfile();
 
         // 2. 캐릭터 움직임 초기화
         if (mainCharacter != null)
@@ -112,7 +114,7 @@ public class LobbyManager : MonoBehaviour
             Debug.LogError("characterAnimator 변수가 LobbyManager에 연결되지 않았습니다. Inspector를 확인하세요.");
         }
     }
-    private void InitializeFirebaseAndLoadProfile()
+    private async Task InitializeFirebaseAndLoadProfile()
     {
         // 1. FirebaseManager에서 DB 인스턴스 가져오기
         if (FirebaseManager.Instance != null && FirebaseManager.Instance.db != null)
@@ -123,12 +125,12 @@ public class LobbyManager : MonoBehaviour
             if (currentUserID != "Guest_ID" && !string.IsNullOrEmpty(currentUserID))
             {
                 LoadProfileImageFromFirestore(currentUserID);
-                LoadPlayerStatsFromFirestore(currentUserID);
+                await LoadPlayerStatsFromFirestore(currentUserID);
             }
             else
             {
                 Debug.LogWarning("게스트 모드이므로 Firestore 프로필 로드를 건너뜁니다.");
-                DisplayLevelAndGold(1, 0);//게스트일땐 레벨1,골드0
+                DisplayLevelAndGold(1, 0, 0);
             }
         }
         else
@@ -188,7 +190,8 @@ public class LobbyManager : MonoBehaviour
         });
     }
 
-    private async void LoadPlayerStatsFromFirestore(string userId)
+
+    public async Task LoadPlayerStatsFromFirestore(string userId)
     {
         if (db == null || string.IsNullOrEmpty(userId))
         {
@@ -204,6 +207,7 @@ public class LobbyManager : MonoBehaviour
 
             int level = 1;
             int gold = 0;
+            int diamond = 0;
 
             if (snapshot.Exists)
             {
@@ -215,22 +219,26 @@ public class LobbyManager : MonoBehaviour
                 {
                     gold = System.Convert.ToInt32(goldObj);
                 }
+                if (snapshot.TryGetValue("diamond", out object diamondObj))
+                {
+                    diamond = System.Convert.ToInt32(diamondObj);
+                }
             }
             else
             {
                 Debug.LogWarning($"[Stats] 사용자 문서 ({userId})가 Firestore에 존재하지 않습니다. 기본값 (Lv.1, 0 Gold)으로 설정합니다.");
             }
-            DisplayLevelAndGold(level, gold);
+            DisplayLevelAndGold(level, gold, diamond);
         }
         catch (System.Exception e)
         {
             Debug.LogError($"[Stats] Firestore 스탯 로드 실패: {e.Message}");
-            DisplayLevelAndGold(1, 0);
+            DisplayLevelAndGold(1, 0, 0);
         }
     }
 
     // 레벨과 골드를 실제로 UI에 출력하는 함수
-    private void DisplayLevelAndGold(int level, int gold)
+    public void DisplayLevelAndGold(int level, int gold, int diamond)
     {
         if (profileLevelText != null)
         {
@@ -249,8 +257,17 @@ public class LobbyManager : MonoBehaviour
         {
             Debug.LogError("profileGoldText가 LobbyManager에 연결되지 않았습니다.");
         }
+        if (profileDiamondText != null)
+        {
+            // 다이아몬드 출력
+            profileDiamondText.text = diamond.ToString("N0");
+        }
+        else
+        {
+            Debug.LogError("profileDiamondText가 LobbyManager에 연결되지 않았습니다.");
+        }
 
-        Debug.Log($"[Profile Stats] Level: {level}, Gold: {gold} 표시 완료.");
+        Debug.Log($"[Profile Stats] Level: {level}, Gold: {gold}, Diamond: {diamond} 표시 완료.");
     }
 
     void Update()
@@ -461,6 +478,25 @@ public class LobbyManager : MonoBehaviour
         else
         {
             Debug.LogError("우편함 기능 사용 불가: MailManager가 LobbyManager에 연결되지 않았습니다!");
+        }
+    }
+    // 출석 보상 패널
+    public void OnAttendanceButtonClicked()
+    {
+        if (attendanceManager != null)
+        {
+            attendanceManager.OpenAttendanceUI();
+        }
+        else
+        {
+            Debug.LogError("DailyAttendanceManager가 연결되지 않았습니다.");
+        }
+    }
+    public void OnCloseAttendancePanelClicked()
+    {
+        if (attendanceManager != null)
+        {
+            attendanceManager.CloseAttendanceUI();
         }
     }
     public void OpenSettings() { Debug.Log("설정 버튼 클릭 (기능 미구현)"); }
