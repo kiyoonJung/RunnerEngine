@@ -252,7 +252,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Alpha 0.1.4
+  m_text: Alpha 0.1.6
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
   m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
@@ -1202,7 +1202,7 @@ MonoBehaviour:
   pwHeaderTitle: {fileID: 2087367161}
   NicknamePanel: {fileID: 1310575136}
   nicknameSettingInput: {fileID: 1652039677}
-  currentAppVersion: A0.1.4
+  currentAppVersion: A0.1.6
 --- !u!1 &610818927
 GameObject:
   m_ObjectHideFlags: 0
@@ -3136,7 +3136,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 28, y: -59.245}
+  m_AnchoredPosition: {x: 28, y: -59.245117}
   m_SizeDelta: {x: -659.0778, y: -620.46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1310575138
@@ -3214,7 +3214,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 28, y: -59.245}
+  m_AnchoredPosition: {x: 28, y: -59.245117}
   m_SizeDelta: {x: -659.0778, y: -620.46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1352804625
@@ -3428,7 +3428,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 28, y: -59.245}
+  m_AnchoredPosition: {x: 28, y: -59.245117}
   m_SizeDelta: {x: -659.0778, y: -620.46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1495541143
