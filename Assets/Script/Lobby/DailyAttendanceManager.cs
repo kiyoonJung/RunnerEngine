@@ -347,7 +347,7 @@ public class DailyAttendanceManager : MonoBehaviour
             else
             {
                 // 다음 보상을 기다리는 중
-                streakText.text = $"{claimedDays}일차 보상 받기.";
+                streakText.text = $"{currentDayToClaim}일차 보상 받기.";
             }
         }
         // 2. 개별 보상 아이템 UI 업데이트
