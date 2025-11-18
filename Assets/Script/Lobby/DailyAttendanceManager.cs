@@ -176,16 +176,17 @@ public class DailyAttendanceManager : MonoBehaviour
         {
             Debug.Log($"[출석] {currentDayToClaim}일차 보상을 청구할 준비가 되었습니다.");
         }
-        else // 날짜가 2일 이상 차이 날 경우 (연속 출석 초기화)
-        {
-            // 마지막 출석일이 어제보다 이전이므로 연속 출석 초기화
-            currentDayToClaim = 1;
+        //else // 날짜가 2일 이상 차이 날 경우 (연속 출석 초기화)
+        //{
+        //    // 마지막 출석일이 어제보다 이전이므로 연속 출석 초기화
+        //    currentDayToClaim = 1;
 
-            // DB에 초기화된 일차 저장
-            await SaveAttendanceDataAsync(lastClaimDate, 1);
+        //    // DB에 초기화된 일차 저장
+        //    await SaveAttendanceDataAsync(lastClaimDate, 1);
 
-            Debug.Log($"[출석] 연속 출석이 끊어져 1일차로 초기화되었습니다.");
-        }
+        //    Debug.Log($"[출석] 연속 출석이 끊어져 1일차로 초기화되었습니다.");
+        //}
+        Debug.Log($"[출석] {currentDayToClaim}일차 보상을 청구할 준비가 되었습니다.");
     }
 
     public async void OnClaimRewardClicked(int day)
@@ -318,18 +319,37 @@ public class DailyAttendanceManager : MonoBehaviour
 
     public void UpdateAttendanceUI()
     {
-        // 1. 연속 출석 텍스트 업데이트
-        int currentStreak = (currentDayToClaim - 1) % 7;
-        if (currentStreak == 0 && currentDayToClaim == 1 && lastClaimDate == DateTime.MinValue)
+        //// 1. 연속 출석 텍스트 업데이트
+        //int currentStreak = (currentDayToClaim - 1) % 7;
+        //if (currentStreak == 0 && currentDayToClaim == 1 && lastClaimDate == DateTime.MinValue)
+        //{
+        //    // 아직 출석을 한 번도 안 했을 경우
+        //    streakText.text = $"1일차 출석입니다!";
+        //}
+        //else
+        //{
+        //    streakText.text = $"{currentStreak}일 연속 출석 중!";
+        //}
+        int claimedDays = currentDayToClaim - 1;
+        if (lastClaimDate.Date == DateTime.Today.Date)
         {
-            // 아직 출석을 한 번도 안 했을 경우
-            streakText.text = $"1일차 출석입니다!";
+            // 오늘 청구한 경우
+            streakText.text = $"출석 완료!";
         }
         else
         {
-            streakText.text = $"{currentStreak}일 연속 출석 중!";
+            // 오늘 청구 전인 경우
+            if (currentDayToClaim == 1)
+            {
+                // 7일 주기가 끝났거나 시작하는 시점
+                streakText.text = $"7일 보상 받기 시작";
+            }
+            else
+            {
+                // 다음 보상을 기다리는 중
+                streakText.text = $"{claimedDays}일차 보상 받기.";
+            }
         }
-
         // 2. 개별 보상 아이템 UI 업데이트
         for (int i = 0; i < rewardItems.Length; i++)
         {
