@@ -33,7 +33,16 @@ public class NpcTextManager : MonoBehaviour
         // 초기에는 NpcTextPanel을 비활성화 상태로 시작
         npcTextPanel.SetActive(false);
     }
-
+    void Update()
+    {
+        if (isDialogueActive)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                DisplayNextSentence();
+            }
+        }
+    }
     /// 외부(NPC 클릭 등)에서 호출하여 텍스트 출력을 시작합니다.
     /// <param name="data">표시할 NpcTextData ScriptableObject</param>
     public void StartNpcText(NpcTextData data) // 함수 이름 변경: StartDialogue -> StartNpcText

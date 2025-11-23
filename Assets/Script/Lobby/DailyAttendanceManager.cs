@@ -176,16 +176,6 @@ public class DailyAttendanceManager : MonoBehaviour
         {
             Debug.Log($"[출석] {currentDayToClaim}일차 보상을 청구할 준비가 되었습니다.");
         }
-        //else // 날짜가 2일 이상 차이 날 경우 (연속 출석 초기화)
-        //{
-        //    // 마지막 출석일이 어제보다 이전이므로 연속 출석 초기화
-        //    currentDayToClaim = 1;
-
-        //    // DB에 초기화된 일차 저장
-        //    await SaveAttendanceDataAsync(lastClaimDate, 1);
-
-        //    Debug.Log($"[출석] 연속 출석이 끊어져 1일차로 초기화되었습니다.");
-        //}
         Debug.Log($"[출석] {currentDayToClaim}일차 보상을 청구할 준비가 되었습니다.");
     }
 

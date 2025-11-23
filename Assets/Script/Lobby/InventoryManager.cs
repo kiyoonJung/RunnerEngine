@@ -52,7 +52,6 @@ public class InventoryManager : MonoBehaviour
 
         if (string.IsNullOrEmpty(currentUserID))
         {
-            // 실제 게임에서는 로그인 씬으로 강제 이동해야 하지만, 여기서는 디버그 처리
             Debug.LogError("[Inventory] 학생 ID를 찾을 수 없습니다. 인벤토리 로드 실패.");
             return;
         }

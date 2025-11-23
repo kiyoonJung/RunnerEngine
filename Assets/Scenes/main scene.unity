@@ -1202,7 +1202,9 @@ MonoBehaviour:
   pwHeaderTitle: {fileID: 2087367161}
   NicknamePanel: {fileID: 1310575136}
   nicknameSettingInput: {fileID: 1652039677}
-  currentAppVersion: A0.1.6
+  currentAppVersion: 0.1.6
+  requiredAppVersion: 0.0.0
+  downloadURL: https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing
 --- !u!1 &610818927
 GameObject:
   m_ObjectHideFlags: 0
