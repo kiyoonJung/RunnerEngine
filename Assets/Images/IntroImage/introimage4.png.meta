@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 92f7094ff66bcd14cb38fa79391c0f03
+guid: deca7f3f390d91d4c93362d0076e59fe
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5325421589896425462
-    second: "\uC870\uAC1C_0"
+      213: -285705736791761438
+    second: introimage4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -97,7 +97,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: Android
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uC870\uAC1C_0"
+      name: introimage4_0
       rect:
         serializedVersion: 2
-        x: 95
-        y: 18
-        width: 845
-        height: 895
+        x: 0
+        y: 0
+        width: 1070
+        height: 998
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a00170f774d4816b0800000000000000
-      internalID: -5325421589896425462
+      spriteID: 2ed5c386528f80cf0800000000000000
+      internalID: -285705736791761438
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uC870\uAC1C_0": -5325421589896425462
+      introimage4_0: -285705736791761438
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
