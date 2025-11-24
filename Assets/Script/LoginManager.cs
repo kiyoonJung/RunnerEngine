@@ -1,118 +1,4 @@
-//using UnityEngine;
-//using TMPro;
-//using UnityEngine.SceneManagement;
-//using System.Collections.Generic;
-//using Firebase.Firestore;
-//using Firebase.Extensions;
-//using Unity.Services.Analytics;
-//using Unity.Services.Core;
-//public class LoginManager : MonoBehaviour
-//{
-//    // Inspector¿¡¼­ ¿¬°áÇÒ UI ÄÄÆ÷³ÍÆ®
-//    public TMP_InputField nicknameInput;
-//    public TextMeshProUGUI statusText;
-//    private const int MIN_LENGTH = 2; // ´Ğ³×ÀÓ ÃÖ¼Ò ±æÀÌ
-//    private const int MAX_LENGTH = 9; // ´Ğ³×ÀÓ ÃÖ´ë ±æÀÌ
-
-//    private FirebaseFirestore db;
-
-//    void Start()
-//    {
-//        // FirebaseManager ½Ì±ÛÅæ¿¡¼­ Firestore ÀÎ½ºÅÏ½º °¡Á®¿À±â
-//        if (FirebaseManager.Instance != null)
-//        {
-//            db = FirebaseManager.Instance.db;
-//        }
-//        else
-//        {
-//            Debug.LogError("FirebaseManager ÀÎ½ºÅÏ½º¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù. Firebase ÃÊ±âÈ­ È®ÀÎÀÌ ÇÊ¿äÇÕ´Ï´Ù.");
-//            // ¿À·ù »óÅÂ Ç¥½Ã
-//            statusText.text = "¿À·ù: ¼­¹ö ¿¬°á ¹®Á¦";
-//            return;
-//        }
-
-//        // ÃÊ±â »óÅÂ ¸Ş½ÃÁö ¼³Á¤
-//        statusText.text = "È¯¿µÇÕ´Ï´Ù!";
-//        //¿£ÅÍÅ° ¼³Á¤
-//        nicknameInput.onSubmit.AddListener(OnNicknameSubmit);
-//    }
-
-//    // ·Î±×ÀÎ ¹öÆ° Å¬¸¯ ½Ã È£ÃâµÉ ¸ŞÀÎ ÇÔ¼ö
-//    public void AttemptLogin()
-//    {
-//        // ÀÔ·ÂµÈ ´Ğ³×ÀÓ °¡Á®¿À±â ¹× °ø¹é Á¦°Å
-//        //string studentId = studentIdInput.text.Trim();
-//        // ÀÔ·ÂµÈ ´Ğ³×ÀÓ °¡Á®¿À±â ¹× °ø¹é Á¦°Å
-//        string nickname = nicknameInput.text.Trim();
-
-//        if (string.IsNullOrEmpty(nickname))
-//        {
-//            statusText.text = "´Ğ³×ÀÓÀ» ÀÔ·ÂÇØÁÖ¼¼¿ä!";
-//            return;
-//        }
-
-
-//        // ´Ğ³×ÀÓ ±æÀÌ À¯È¿¼º °Ë»ç (ÇÑ±Û, ¿µ¾î ¸ğµÎ Çã¿ë)
-//        if (nickname.Length < MIN_LENGTH || nickname.Length > MAX_LENGTH)
-//        {
-//            statusText.text = $"´Ğ³×ÀÓÀº {MIN_LENGTH}ÀÚ ÀÌ»ó {MAX_LENGTH}ÀÚ ÀÌÇÏ·Î ¼³Á¤ÇØ¾ß ÇÕ´Ï´Ù.";
-//            return; 
-//        }
-
-//        // ÇĞ¹øÀ» À¯Àú °íÀ¯ ID·Î »ç¿ëÇÏ¿© Firestore¿¡ ±â·ÏÇÕ´Ï´Ù.
-//        //RegisterUser(studentId);
-//        RegisterUser(nickname);
-//    }
-//    //¿£ÅÍÅ° ÀÔ·Â °¨Áö
-//    private void OnNicknameSubmit(string text)
-//    {
-//        // Enter Å°¸¦ ´©¸¥ ÈÄ ¹Ù·Î ·Î±×ÀÎ ½Ãµµ
-//        AttemptLogin();
-//    }
-
-//    private void RegisterUser(string nickname)
-//    {
-//        statusText.text = "»ç¿ëÀÚ Á¤º¸¸¦ ¼­¹ö¿¡ ±â·Ï Áß...";
-
-//        // 1. Firebase Firestore¿¡ »ç¿ëÀÚ Á¤º¸ ÀúÀå (»õ ¹®¼­ »ı¼º ¶Ç´Â µ¤¾î¾²±â)
-//        // ´Ğ³×ÀÓÀ» ¹®¼­ ID·Î »ç¿ëÇÏ¿© °íÀ¯¼ºÀ» È®º¸ÇÕ´Ï´Ù.
-//        DocumentReference userDocRef = db.Collection("users").Document(nickname);
-
-//        Dictionary<string, object> userData = new Dictionary<string, object>
-//        {
-//            { "nickname", nickname },
-//            { "best_score", 0 }, // ÃÊ±â Á¡¼ö 0À¸·Î ¼³Á¤
-//            { "last_login", FieldValue.ServerTimestamp } // ·Î±×ÀÎ/¾÷µ¥ÀÌÆ® ½Ã°¢ ±â·Ï
-//        };
-
-//        // SetOptions.MergeAllÀ» »ç¿ëÇÏ¿© ±âÁ¸ ¹®¼­°¡ ÀÖ¾îµµ µ¤¾î¾²Áö ¾Ê°í ÇÊµå¸¸ ¾÷µ¥ÀÌÆ®
-//        userDocRef.SetAsync(userData, SetOptions.MergeAll).ContinueWithOnMainThread(task =>
-//        {
-//            if (task.IsFaulted)
-//            {
-//                // ½ÇÆĞ
-//                statusText.text = "¼­¹ö ±â·Ï ½ÇÆĞ: " + task.Exception.Message;
-//                Debug.LogError("Firebase »ç¿ëÀÚ ±â·Ï ½ÇÆĞ: " + task.Exception);
-//            }
-//            else
-//            {
-//                // ¼º°ø
-//                Debug.Log($"Firebase¿¡ »ç¿ëÀÚ '{nickname}' Á¤º¸ ±â·Ï ¼º°ø.");
-
-//                // 2. ´Ğ³×ÀÓÀ» PlayerPrefs¿¡ ÀúÀåÇÏ¿© °ÔÀÓ ÀüÃ¼¿¡¼­ ÂüÁ¶ °¡´ÉÇÏ°Ô ÇÔ
-//                PlayerPrefs.SetString("CurrentStudentId", nickname);
-//                PlayerPrefs.Save();
-
-//                // ÃÖÁ¾ ¼º°ø ¹× ¾À ÀüÈ¯
-//                statusText.text = $"'{nickname}'´Ô È¯¿µÇÕ´Ï´Ù! °ÔÀÓ ½ÃÀÛ Áß...";
-//                SceneManager.LoadScene("Lobby Scene"); // Lobby Scene ¾ÀÀ¸·Î ÀÌµ¿
-//            }
-//        });
-//    }
-
-//}
-
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
@@ -121,6 +7,7 @@ using Firebase.Extensions;
 using Unity.Services.Analytics;
 using Unity.Services.Core;
 using System.Linq;
+using System;
 public class LoginManager : MonoBehaviour
 {
     public TextMeshProUGUI statusText;
@@ -128,18 +15,18 @@ public class LoginManager : MonoBehaviour
     public GameObject LoginPanel;
     public TMP_InputField idInput;
 
-    // ºñ¹Ğ¹øÈ£
+    // ë¹„ë°€ë²ˆí˜¸
     public GameObject PwPanel;
     public TMP_InputField passwordInput;
-    public TextMeshProUGUI pwHeaderTitle; // ºñ¹Ğ¹øÈ£ ÆĞ³Î Á¦¸ñ (·Î±×ÀÎ/È¸¿ø°¡ÀÔ ¾È³»)
+    public TextMeshProUGUI pwHeaderTitle; // ë¹„ë°€ë²ˆí˜¸ íŒ¨ë„ ì œëª© (ë¡œê·¸ì¸/íšŒì›ê°€ì… ì•ˆë‚´)
 
-    // ´Ğ³×ÀÓ
+    // ë‹‰ë„¤ì„
     public GameObject NicknamePanel;
     public TMP_InputField nicknameSettingInput;
 
     private const int MIN_ID_LENGTH = 2;
     private const int MAX_ID_LENGTH = 9;
-    private const int MIN_PW_LENGTH = 4; // ºñ¹Ğ¹øÈ£ ÃÖ¼Ò ±æÀÌ
+    private const int MIN_PW_LENGTH = 4; // ë¹„ë°€ë²ˆí˜¸ ìµœì†Œ ê¸¸ì´
 
     private FirebaseFirestore db;
 
@@ -147,25 +34,31 @@ public class LoginManager : MonoBehaviour
     private string currentPW;
     private bool isNewUser;
 
-    public string currentAppVersion = "0.1.4"; // ¾Û¹öÀü
-
+    public string currentAppVersion = "0.1.4"; // í˜„ì¬ ì•±ë²„ì „
+    public string requiredAppVersion = "0.0.0"; // Firestoreì—ì„œ ë¶ˆëŸ¬ì˜¬ ë²„ì „
+    public string PcdownloadURL = "https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing";
+    public string AnddownloadURL = "https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing";
+    //public string IosdownloadURL = "iosë¹Œë“œ ì•„ì§ êµ¬í˜„x";
     void Start()
     {
-        // Firebase ÃÊ±âÈ­ 
+        // Firebase ì´ˆê¸°í™” 
         if (FirebaseManager.Instance != null)
         {
             db = FirebaseManager.Instance.db;
         }
         else
         {
-            Debug.LogError("FirebaseManager ÀÎ½ºÅÏ½º¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù. Firebase ÃÊ±âÈ­ È®ÀÎÀÌ ÇÊ¿äÇÕ´Ï´Ù.");
-            statusText.text = "¿À·ù: ¼­¹ö ¿¬°á ¹®Á¦";
+            Debug.LogError("FirebaseManager ì¸ìŠ¤í„´ìŠ¤ë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. Firebase ì´ˆê¸°í™” í™•ì¸ì´ í•„ìš”í•©ë‹ˆë‹¤.");
+            statusText.text = "ì˜¤ë¥˜: ì„œë²„ ì—°ê²° ë¬¸ì œ";
             return;
         }
+        SetPanelActive(false, false, false); // ëª¨ë“  íŒ¨ë„ ë¹„í™œì„±í™”
+        statusText.text = "ì•± ë²„ì „ í™•ì¸ ì¤‘...";
+        CheckAppVersion(); // ë²„ì „ ì²´í¬ ì‹œì‘ í•¨ìˆ˜
 
-        // ID ÀÔ·Â ÆĞ³Î¸¸ ¸ÕÀú È°¼ºÈ­ ÇÒ°Ô¿ä
+        // ID ì…ë ¥ íŒ¨ë„ë§Œ ë¨¼ì € í™œì„±í™” í• ê²Œìš”
         SetPanelActive(true, false, false);
-        statusText.text = "ID¸¦ ÀÔ·ÂÇØÁÖ¼¼¿ä!";
+        statusText.text = "IDë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”!";
 
         idInput.onSubmit.AddListener(OnIdSubmit);
         passwordInput.onSubmit.AddListener(OnPasswordSubmit);
@@ -178,8 +71,106 @@ public class LoginManager : MonoBehaviour
         PwPanel.SetActive(pw);
         NicknamePanel.SetActive(nick);
     }
+    private void CheckAppVersion()
+    {
+        DocumentReference versionDocRef = db.Collection("appversion").Document("appversion");
 
-    //ID ÀÔ·Â ¹× È®ÀÎ
+        versionDocRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted)
+            {
+                Debug.LogError($"ë²„ì „ ì •ë³´ ë¶ˆëŸ¬ì˜¤ê¸° ì‹¤íŒ¨: {task.Exception}");
+                statusText.text = "ì„œë²„ ì—°ê²° ì˜¤ë¥˜. ë¡œê·¸ì¸ ì‹œë„ ì¤‘...";
+                ContinueLoginProcess();
+                return;
+            }
+
+            DocumentSnapshot snapshot = task.Result;
+            bool versionCheckPassed = false; // ë²„ì „ ì²´í¬ í†µê³¼ ì—¬ë¶€ í”Œë˜ê·¸
+
+            if (snapshot.Exists)
+            {
+                // TryGetValueë¥¼ ì‚¬ìš©í•˜ì—¬ í•„ë“œ ì¡´ì¬ í™•ì¸ ë° ê°’ì„ stringìœ¼ë¡œ ì¶”ì¶œ
+                if (snapshot.TryGetValue("appversion", out object versionObj))
+                {
+                    // objectë¥¼ stringìœ¼ë¡œ ì•ˆì „í•˜ê²Œ ë³€í™˜
+                    requiredAppVersion = versionObj as string;
+
+                    if (!string.IsNullOrEmpty(requiredAppVersion))
+                    {
+                        try
+                        {
+                            // System.Version ê°ì²´ë¥¼ ì‚¬ìš©í•˜ì—¬ ë²„ì „ ë¹„êµ
+                            Version current = new Version(currentAppVersion);
+                            Version required = new Version(requiredAppVersion);
+
+                            // required > current ì¼ ê²½ìš° (ìƒˆ ë²„ì „ì´ ì¡´ì¬í•  ê²½ìš°)
+                            if (required.CompareTo(current) > 0)
+                            {
+                                Debug.Log($"[ê°•ì œ ì—…ë°ì´íŠ¸] í˜„ì¬: {currentAppVersion}, ìš”êµ¬: {requiredAppVersion}");
+                                ForceUpdate();
+                                return; // ì—…ë°ì´íŠ¸ í•„ìš” ì‹œ ì—¬ê¸°ì„œ í•¨ìˆ˜ ì¢…ë£Œ
+                            }
+                            versionCheckPassed = true; //ë²„ì „ ì²´í¬ í†µê³¼
+                        }
+                        catch (Exception e)
+                        {
+                            Debug.LogError($"ë²„ì „ ë¬¸ìì—´ íŒŒì‹± ì˜¤ë¥˜: {e.Message}. í¬ë§·ì„ '1.0.0' í˜•ì‹ìœ¼ë¡œ í™•ì¸í•˜ì„¸ìš”.");
+                            statusText.text = "ë²„ì „ ë°ì´í„° ì˜¤ë¥˜. ë¡œê·¸ì¸ ì‹œë„ ì¤‘...";
+                        }
+                    }
+                }
+
+                if (!versionCheckPassed)
+                {
+                    // ë¬¸ì„œì—ëŠ” ìˆì§€ë§Œ í•„ë“œê°€ ì—†ê±°ë‚˜ ê°’ ì¶”ì¶œì— ì‹¤íŒ¨í•œ ê²½ìš°
+                    Debug.LogWarning("Firestoreì— í•„ìˆ˜ 'appversion' í•„ë“œ ê°’ì´ ì—†ê±°ë‚˜ ìœ íš¨í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Firestoreì— 'appversion' ë¬¸ì„œê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.");
+            }
+
+            // ë²„ì „ ì²´í¬ë¥¼ í†µê³¼í–ˆê±°ë‚˜ (versionCheckPassed = true)
+            // ë²„ì „ ì²´í¬ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí•˜ì—¬ ë¡œê·¸ì¸ í”„ë¡œì„¸ìŠ¤ ì§„í–‰ì„ ì„ íƒí•œ ê²½ìš°
+            ContinueLoginProcess();
+        });
+    }
+    private void ForceUpdate()
+    {
+        string platform = GetDevicePlatform();
+        string targertURL = "";
+        if (platform == "PC")
+        {
+            targertURL = PcdownloadURL;
+        }
+        else if (platform == "Android")
+        {
+            targertURL = AnddownloadURL;
+        }
+        //else if (platform == "ios")
+        //{
+        //    targertURL = iosdownloadURL;
+        //}
+        else
+        {
+            targertURL = PcdownloadURL;
+        }
+
+        statusText.text = $"**ì—…ë°ì´íŠ¸ í•„ìš”** (í˜„ì¬: {currentAppVersion} / ìµœì‹ : {requiredAppVersion}) ğŸš¨\në‹¤ìš´ë¡œë“œ í˜ì´ì§€ë¥¼ ì—½ë‹ˆë‹¤.";
+        Application.OpenURL(targertURL);
+        // ì—…ë°ì´íŠ¸ í˜ì´ì§€ë¥¼ ì—´ì–´ì¤€ í›„, ê²Œì„ì„ ì¢…ë£Œí•˜ì—¬ ê°•ì œí•©ë‹ˆë‹¤.
+        Invoke("QuitApplication", 3f); // 3ì´ˆ í›„ ì¢…ë£Œ (í•„ìš”í•œ ê²½ìš° í™œì„±í™”)
+    }
+    private void ContinueLoginProcess()
+    {
+        // ë²„ì „ ì²´í¬ê°€ í†µê³¼ë˜ë©´ ë¡œê·¸ì¸ íŒ¨ë„ì„ í™œì„±í™”í•˜ê³  ID ì…ë ¥ì„ ë°›ìŠµë‹ˆë‹¤.
+        SetPanelActive(true, false, false);
+        statusText.text = "í™˜ì˜í•©ë‹ˆë‹¤! IDë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”!";
+        idInput.ActivateInputField();
+    }
+    //ID ì…ë ¥ ë° í™•ì¸
     public void OnIdSubmit(string text) => CheckIDAndProceed();
     public void CheckIDAndProceed()
     {
@@ -187,18 +178,18 @@ public class LoginManager : MonoBehaviour
 
         if (string.IsNullOrEmpty(id))
         {
-            statusText.text = "È¯¿µÇÕ´Ï´Ù!";
+            statusText.text = "í™˜ì˜í•©ë‹ˆë‹¤!";
             return;
         }
 
         if (id.Length < MIN_ID_LENGTH || id.Length > MAX_ID_LENGTH)
         {
-            statusText.text = $"ID´Â {MIN_ID_LENGTH}ÀÚ ÀÌ»ó {MAX_ID_LENGTH}ÀÚ ÀÌÇÏ·Î ¼³Á¤ÇØ¾ß ÇÕ´Ï´Ù.";
+            statusText.text = $"IDëŠ” {MIN_ID_LENGTH}ì ì´ìƒ {MAX_ID_LENGTH}ì ì´í•˜ë¡œ ì„¤ì •í•´ì•¼ í•©ë‹ˆë‹¤.";
             return;
         }
 
         currentID = id;
-        statusText.text = $"ID '{currentID}' È®ÀÎ Áß...";
+        statusText.text = $"ID '{currentID}' í™•ì¸ ì¤‘...";
 
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(currentID);
 
@@ -206,8 +197,8 @@ public class LoginManager : MonoBehaviour
         {
             if (task.IsFaulted)
             {
-                statusText.text = "¼­¹ö ¿¬°á ¿À·ù.";
-                Debug.LogError($"ID È®ÀÎ ½ÇÆĞ: {task.Exception}");
+                statusText.text = "ì„œë²„ ì—°ê²° ì˜¤ë¥˜.";
+                Debug.LogError($"ID í™•ì¸ ì‹¤íŒ¨: {task.Exception}");
                 return;
             }
 
@@ -215,40 +206,40 @@ public class LoginManager : MonoBehaviour
 
             if (snapshot.Exists)
             {
-                // ±âÁ¸ »ç¿ëÀÚ (·Î±×ÀÎ)
+                // ê¸°ì¡´ ì‚¬ìš©ì (ë¡œê·¸ì¸)
                 isNewUser = false;
                 TransitionToPwPanel(false);
             }
             else
             {
-                // ½Å±Ô »ç¿ëÀÚ (È¸¿ø°¡ÀÔ)
+                // ì‹ ê·œ ì‚¬ìš©ì (íšŒì›ê°€ì…)
                 isNewUser = true;
                 TransitionToPwPanel(true);
             }
         });
     }
 
-    // ºñ¹Ğ¹øÈ£ ÀÔ·Â ÆĞ³Î·Î ÀüÈ¯
+    // ë¹„ë°€ë²ˆí˜¸ ì…ë ¥ íŒ¨ë„ë¡œ ì „í™˜
     private void TransitionToPwPanel(bool isRegister)
     {
         SetPanelActive(false, true, false);
 
-        passwordInput.text = ""; // ºñ¹Ğ¹øÈ£ ÇÊµå ÃÊ±âÈ­
+        passwordInput.text = ""; // ë¹„ë°€ë²ˆí˜¸ í•„ë“œ ì´ˆê¸°í™”
 
         if (isRegister)
         {
-            pwHeaderTitle.text = $"ºñ¹Ğ¹øÈ£({MIN_PW_LENGTH}ÀÚ ÀÌ»ó)¸¦ ¼³Á¤ÇØÁÖ¼¼¿ä.";
-            statusText.text = $"È¸¿ø°¡ÀÔ: ID : {currentID}";
+            pwHeaderTitle.text = $"ë¹„ë°€ë²ˆí˜¸({MIN_PW_LENGTH}ì ì´ìƒ)ë¥¼ ì„¤ì •í•´ì£¼ì„¸ìš”.";
+            statusText.text = $"íšŒì›ê°€ì…: ID : {currentID}";
         }
         else
         {
-            pwHeaderTitle.text = $"ºñ¹Ğ¹øÈ£¸¦ ÀÔ·ÂÇØÁÖ¼¼¿ä.";
-            statusText.text = $"·Î±×ÀÎ : ID : {currentID}";
+            pwHeaderTitle.text = $"ë¹„ë°€ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”.";
+            statusText.text = $"ë¡œê·¸ì¸ : ID : {currentID}";
         }
         passwordInput.ActivateInputField();
     }
 
-    // ºñ¹Ğ¹øÈ£ ÀÔ·Â
+    // ë¹„ë°€ë²ˆí˜¸ ì…ë ¥
 
     public void OnPasswordSubmit(string text) => ProcessPasswordInput();
     public void ProcessPasswordInput()
@@ -257,64 +248,64 @@ public class LoginManager : MonoBehaviour
 
         if (currentPW.Length < MIN_PW_LENGTH)
         {
-            statusText.text = $"ºñ¹Ğ¹øÈ£´Â {MIN_PW_LENGTH}ÀÚ ÀÌ»óÀÌ¾î¾ß ÇÕ´Ï´Ù.";
+            statusText.text = $"ë¹„ë°€ë²ˆí˜¸ëŠ” {MIN_PW_LENGTH}ì ì´ìƒì´ì–´ì•¼ í•©ë‹ˆë‹¤.";
             return;
         }
 
         if (isNewUser)
         {
-            // ½Å±Ô »ç¿ëÀÚ: ºñ¹Ğ¹øÈ£ ¼³Á¤ ¿Ï·á -> ´Ğ³×ÀÓ ¼³Á¤ ´Ü°è·Î ÀÌµ¿
+            // ì‹ ê·œ ì‚¬ìš©ì: ë¹„ë°€ë²ˆí˜¸ ì„¤ì • ì™„ë£Œ -> ë‹‰ë„¤ì„ ì„¤ì • ë‹¨ê³„ë¡œ ì´ë™
             TransitionToNicknamePanel();
         }
         else
         {
-            // ±âÁ¸ »ç¿ëÀÚ:·Î±×ÀÎ
+            // ê¸°ì¡´ ì‚¬ìš©ì:ë¡œê·¸ì¸
             VerifyPasswordAndLogin(currentID, currentPW);
         }
     }
 
-    // ´Ğ³×ÀÓ ¼³Á¤ ÆĞ³Î·Î ÀüÈ¯
+    // ë‹‰ë„¤ì„ ì„¤ì • íŒ¨ë„ë¡œ ì „í™˜
     private void TransitionToNicknamePanel()
     {
         SetPanelActive(false, false, true);
 
         nicknameSettingInput.text = "";
-        statusText.text = $"ºñ¹Ğ¹øÈ£°¡ ¼³Á¤µÇ¾ú½À´Ï´Ù! ´Ğ³×ÀÓÀ» Á¤ÇØÁÖ¼¼¿ä! (2~9ÀÚ)";
+        statusText.text = $"ë¹„ë°€ë²ˆí˜¸ê°€ ì„¤ì •ë˜ì—ˆìŠµë‹ˆë‹¤! ë‹‰ë„¤ì„ì„ ì •í•´ì£¼ì„¸ìš”! (2~9ì)";
 
         nicknameSettingInput.ActivateInputField();
     }
 
-    // ±âÁ¸ »ç¿ëÀÚ: ºñ¹Ğ¹øÈ£ °ËÁõ
+    // ê¸°ì¡´ ì‚¬ìš©ì: ë¹„ë°€ë²ˆí˜¸ ê²€ì¦
     private void VerifyPasswordAndLogin(string id, string password)
     {
-        statusText.text = "ºñ¹Ğ¹øÈ£ È®ÀÎ Áß...";
+        statusText.text = "ë¹„ë°€ë²ˆí˜¸ í™•ì¸ ì¤‘...";
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(id);
 
         userDocRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted || !task.Result.Exists)
             {
-                statusText.text = "·Î±×ÀÎ ¿À·ù: »ç¿ëÀÚ Á¤º¸¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.";
+                statusText.text = "ë¡œê·¸ì¸ ì˜¤ë¥˜: ì‚¬ìš©ì ì •ë³´ë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
                 return;
             }
 
             string storedPassword = task.Result.GetValue<string>("password");
 
-            if (storedPassword == password) // Æò¹® ºñ±³
+            if (storedPassword == password) // í‰ë¬¸ ë¹„êµ
             {
                 string nickname = task.Result.GetValue<string>("nickname");
                 FinalizeLogin(id, nickname);
             }
             else
             {
-                statusText.text = "ºñ¹Ğ¹øÈ£°¡ ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù.";
+                statusText.text = "ë¹„ë°€ë²ˆí˜¸ê°€ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.";
                 passwordInput.text = "";
                 passwordInput.ActivateInputField();
             }
         });
     }
 
-    // ´Ğ³×ÀÓ ¼³Á¤
+    // ë‹‰ë„¤ì„ ì„¤ì •
 
     public void OnNicknameSubmit(string text) => FinalizeRegistration();
 
@@ -326,88 +317,92 @@ public class LoginManager : MonoBehaviour
 
         if (string.IsNullOrEmpty(nickname))
         {
-            statusText.text = "´Ğ³×ÀÓÀ» ÀÔ·ÂÇØÁÖ¼¼¿ä!";
+            statusText.text = "ë‹‰ë„¤ì„ì„ ì…ë ¥í•´ì£¼ì„¸ìš”!";
             return;
         }
 
         if (nickname.Length < MIN_ID_LENGTH || nickname.Length > MAX_ID_LENGTH)
         {
-            statusText.text = $"´Ğ³×ÀÓÀº {MIN_ID_LENGTH}ÀÚ ÀÌ»ó {MAX_ID_LENGTH}ÀÚ ÀÌÇÏ·Î ¼³Á¤ÇØ¾ß ÇÕ´Ï´Ù.";
+            statusText.text = $"ë‹‰ë„¤ì„ì€ {MIN_ID_LENGTH}ì ì´ìƒ {MAX_ID_LENGTH}ì ì´í•˜ë¡œ ì„¤ì •í•´ì•¼ í•©ë‹ˆë‹¤.";
             return;
         }
         CheckNicknameDuplicate(nickname);
     }
     private void CheckNicknameDuplicate(string nickname)
     {
-        statusText.text = $"´Ğ³×ÀÓ '{nickname}' Áßº¹ È®ÀÎ Áß...";
+        statusText.text = $"ë‹‰ë„¤ì„ '{nickname}' ì¤‘ë³µ í™•ì¸ ì¤‘...";
 
-        // alphatestusers ÄÃ·º¼Ç ÀüÃ¼¿¡¼­ 'nickname' ÇÊµå°¡ ÀÔ·Â°ª°ú ÀÏÄ¡ÇÏ´Â ¹®¼­¸¦ Ã£½À´Ï´Ù.
+        // alphatestusers ì»¬ë ‰ì…˜ ì „ì²´ì—ì„œ 'nickname' í•„ë“œê°€ ì…ë ¥ê°’ê³¼ ì¼ì¹˜í•˜ëŠ” ë¬¸ì„œë¥¼ ì°¾ìŠµë‹ˆë‹¤.
         db.Collection("alphatestusers")
-            .WhereEqualTo("nickname", nickname) // 'nickname' ÇÊµå°¡ ÀÔ·ÂµÈ ´Ğ³×ÀÓ°ú °°ÀºÁö Äõ¸®
-            .Limit(1) // ÇÏ³ª¸¸ Ã£¾Æµµ ÃæºĞÇÏ¹Ç·Î Limit(1)·Î È¿À² Áõ°¡
+            .WhereEqualTo("nickname", nickname) // 'nickname' í•„ë“œê°€ ì…ë ¥ëœ ë‹‰ë„¤ì„ê³¼ ê°™ì€ì§€ ì¿¼ë¦¬
+            .Limit(1) // í•˜ë‚˜ë§Œ ì°¾ì•„ë„ ì¶©ë¶„í•˜ë¯€ë¡œ Limit(1)ë¡œ íš¨ìœ¨ ì¦ê°€
             .GetSnapshotAsync().ContinueWithOnMainThread(task =>
             {
                 if (task.IsFaulted)
                 {
-                    statusText.text = "¼­¹ö ¿¬°á ¿À·ù.";
-                    Debug.LogError($"´Ğ³×ÀÓ Áßº¹ È®ÀÎ ½ÇÆĞ: {task.Exception}");
+                    statusText.text = "ì„œë²„ ì—°ê²° ì˜¤ë¥˜.";
+                    Debug.LogError($"ë‹‰ë„¤ì„ ì¤‘ë³µ í™•ì¸ ì‹¤íŒ¨: {task.Exception}");
                     return;
                 }
 
                 if (task.Result.Count > 0)
                 {
-                    // Áßº¹µÈ ´Ğ³×ÀÓÀÌ Á¸Àç
-                    statusText.text = $"´Ğ³×ÀÓ '{nickname}'Àº ÀÌ¹Ì »ç¿ë ÁßÀÔ´Ï´Ù. ´Ù¸¥ ´Ğ³×ÀÓÀ» ¼³Á¤ÇØÁÖ¼¼¿ä.";
+                    // ì¤‘ë³µëœ ë‹‰ë„¤ì„ì´ ì¡´ì¬
+                    statusText.text = $"ë‹‰ë„¤ì„ '{nickname}'ì€ ì´ë¯¸ ì‚¬ìš© ì¤‘ì…ë‹ˆë‹¤. ë‹¤ë¥¸ ë‹‰ë„¤ì„ì„ ì„¤ì •í•´ì£¼ì„¸ìš”.";
                     nicknameSettingInput.text = "";
                     nicknameSettingInput.ActivateInputField();
                 }
                 else
                 {
-                    // Áßº¹µÈ ´Ğ³×ÀÓ ¾øÀ½: ÃÖÁ¾ µî·Ï ÁøÇà
+                    // ì¤‘ë³µëœ ë‹‰ë„¤ì„ ì—†ìŒ: ìµœì¢… ë“±ë¡ ì§„í–‰
                     PerformRegistration(nickname);
                 }
             });
     }
     private void PerformRegistration(string nickname)
     {
-        statusText.text = "È¸¿ø°¡ÀÔ Á¤º¸ ÀúÀå Áß...";
+        statusText.text = "íšŒì›ê°€ì… ì •ë³´ ì €ì¥ ì¤‘...";
 
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(currentID);
 
         Dictionary<string, object> userData = new Dictionary<string, object>
         {
             { "id", currentID },
-            { "password", currentPW }, // (º¸¾È °æ°í: Æò¹® ÀúÀå)
+            { "password", currentPW }, // (ë³´ì•ˆ ê²½ê³ : í‰ë¬¸ ì €ì¥)
             { "nickname", nickname },
             { "best_score", 0 },
+            { "title", "ì‹ ì… ê±°ë¶ì´" },
+            { "currentProfileName", "ê¸°ë³¸í”„ë¡œí•„" },
             { "last_login", FieldValue.ServerTimestamp }
+            
+
         };
 
         userDocRef.SetAsync(userData).ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
-                statusText.text = "È¸¿ø°¡ÀÔ ½ÇÆĞ: " + task.Exception.Message;
-                Debug.LogError("Firebase È¸¿ø°¡ÀÔ ½ÇÆĞ: " + task.Exception);
+                statusText.text = "íšŒì›ê°€ì… ì‹¤íŒ¨: " + task.Exception.Message;
+                Debug.LogError("Firebase íšŒì›ê°€ì… ì‹¤íŒ¨: " + task.Exception);
             }
             else
             {
-                Debug.Log($"Firebase¿¡ ½Å±Ô »ç¿ëÀÚ '{currentID}' Á¤º¸ ±â·Ï ¼º°ø.");
+                Debug.Log($"Firebaseì— ì‹ ê·œ ì‚¬ìš©ì '{currentID}' ì •ë³´ ê¸°ë¡ ì„±ê³µ.");
                 FinalizeLogin(currentID, nickname);
             }
         });
     }
-    // ÃÖÁ¾ ·Î±×ÀÎ Ã³¸® ¹× ¾À ÀüÈ¯
+    // ìµœì¢… ë¡œê·¸ì¸ ì²˜ë¦¬ ë° ì”¬ ì „í™˜
     private void FinalizeLogin(string id, string nickname)
     {
         PlayerPrefs.SetString("CurrentID", id);
         PlayerPrefs.SetString("CurrentNickname", nickname);
         PlayerPrefs.Save();
 
-        // ÆÄÀÌ¾îº£ÀÌ½º¿¡  ¹öÀü ±â·Ï
+        // íŒŒì´ì–´ë² ì´ìŠ¤ì—  ë²„ì „ ê¸°ë¡
         RecordLoginHistory(id, currentAppVersion);
 
-        statusText.text = $"'{nickname}'´Ô È¯¿µÇÕ´Ï´Ù! °ÔÀÓ ½ÃÀÛ Áß...";
+        statusText.text = $"'{nickname}'ë‹˜ í™˜ì˜í•©ë‹ˆë‹¤! ê²Œì„ ì‹œì‘ ì¤‘...";
         SceneManager.LoadScene("Lobby Scene");
     }
 
@@ -415,10 +410,10 @@ public class LoginManager : MonoBehaviour
     {
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(id);
 
-        // »ç¿ëÀÚÀÇ ÃÖ½Å ¹öÀü°ú ¸¶Áö¸· Á¢¼Ó ½Ã°¢À» ¹Ù·Î È®ÀÎÇÒ ¼ö ÀÖ°Ô ÇØ³ù¾î¿ä
-        Dictionary<string, object> updateData = new Dictionary<string, object>
-        {
+        // ì‚¬ìš©ìì˜ ìµœì‹  ë²„ì „ê³¼ ë§ˆì§€ë§‰ ì ‘ì† ì‹œê°ì„ ë°”ë¡œ í™•ì¸í•  ìˆ˜ ìˆê²Œ í•´ë†¨ì–´ìš”
+        Dictionary<string, object> updateData = new Dictionary<string, object>        {
             { "app_version", version },
+            { "platform", GetDevicePlatform() },
             { "last_login", FieldValue.ServerTimestamp }
         };
 
@@ -426,30 +421,48 @@ public class LoginManager : MonoBehaviour
         {
             if (task.IsFaulted)
             {
-                Debug.LogError($"»ç¿ëÀÚ ¹®¼­ ¾÷µ¥ÀÌÆ® ½ÇÆĞ ({id}): " + task.Exception);
+                Debug.LogError($"ì‚¬ìš©ì ë¬¸ì„œ ì—…ë°ì´íŠ¸ ì‹¤íŒ¨ ({id}): " + task.Exception);
             }
         });
 
-        // ÀÏÀÏ ·Î±×ÀÎ È½¼ö ÀúÀå
+        // ì¼ì¼ ë¡œê·¸ì¸ íšŸìˆ˜ ì €ì¥
         CollectionReference loginHistoryRef = userDocRef.Collection("login_history");
 
         Dictionary<string, object> loginRecord = new Dictionary<string, object>
         {
             { "timestamp", FieldValue.ServerTimestamp },
-            { "app_version", version } // ±â·Ï ½ÃÁ¡ÀÇ ¹öÀüµµ ÇÔ²² ±â·Ï
+            { "app_version", version },
+            { "platform", GetDevicePlatform() }
         };
 
-        // ÀÚµ¿ »ı¼ºµÈ ¹®¼­ ID·Î »õ ±â·Ï Ãß°¡
+        // ìë™ ìƒì„±ëœ ë¬¸ì„œ IDë¡œ ìƒˆ ê¸°ë¡ ì¶”ê°€
         loginHistoryRef.AddAsync(loginRecord).ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
-                Debug.LogError($"·Î±×ÀÎ ±â·Ï Ãß°¡ ½ÇÆĞ ({id}): " + task.Exception);
+                Debug.LogError($"ë¡œê·¸ì¸ ê¸°ë¡ ì¶”ê°€ ì‹¤íŒ¨ ({id}): " + task.Exception);
             }
             else
             {
-                Debug.Log($"·Î±×ÀÎ ±â·Ï ¼º°ø: {id} - {version}");
+                Debug.Log($"ë¡œê·¸ì¸ ê¸°ë¡ ì„±ê³µ: {id} - {version}");
             }
         });
+    }
+    // í”Œë«í¼ êµ¬ë¶„
+    private string GetDevicePlatform()
+    {
+        switch (Application.platform)
+        {
+            case RuntimePlatform.Android:
+                return "Android";
+            case RuntimePlatform.IPhonePlayer:
+                return "ios";
+            case RuntimePlatform.WindowsPlayer:
+            //case RuntimePlatform.OSXPlayer:
+            //case RuntimePlatform.LinuxPlayer:
+                return "PC";
+            default:
+                return "Other";
+        }
     }
 }
