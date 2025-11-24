@@ -36,7 +36,9 @@ public class LoginManager : MonoBehaviour
 
     public string currentAppVersion = "0.1.4"; // 현재 앱버전
     public string requiredAppVersion = "0.0.0"; // Firestore에서 불러올 버전
-    public string downloadURL = "https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing"; 
+    public string PcdownloadURL = "https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing";
+    public string AnddownloadURL = "https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing";
+    //public string IosdownloadURL = "ios빌드 아직 구현x";
     void Start()
     {
         // Firebase 초기화 
@@ -137,9 +139,27 @@ public class LoginManager : MonoBehaviour
     }
     private void ForceUpdate()
     {
-        statusText.text = $"**업데이트 필요** (현재: {currentAppVersion} / 최신: {requiredAppVersion}) 🚨\n다운로드 페이지를 엽니다.";
-        Application.OpenURL(downloadURL);
+        string platform = GetDevicePlatform();
+        string targertURL = "";
+        if (platform == "PC")
+        {
+            targertURL = PcdownloadURL;
+        }
+        else if (platform == "Android")
+        {
+            targertURL = AnddownloadURL;
+        }
+        //else if (platform == "ios")
+        //{
+        //    targertURL = iosdownloadURL;
+        //}
+        else
+        {
+            targertURL = PcdownloadURL;
+        }
 
+        statusText.text = $"**업데이트 필요** (현재: {currentAppVersion} / 최신: {requiredAppVersion}) 🚨\n다운로드 페이지를 엽니다.";
+        Application.OpenURL(targertURL);
         // 업데이트 페이지를 열어준 후, 게임을 종료하여 강제합니다.
         Invoke("QuitApplication", 3f); // 3초 후 종료 (필요한 경우 활성화)
     }
@@ -391,9 +411,9 @@ public class LoginManager : MonoBehaviour
         DocumentReference userDocRef = db.Collection("alphatestusers").Document(id);
 
         // 사용자의 최신 버전과 마지막 접속 시각을 바로 확인할 수 있게 해놨어요
-        Dictionary<string, object> updateData = new Dictionary<string, object>
-        {
+        Dictionary<string, object> updateData = new Dictionary<string, object>        {
             { "app_version", version },
+            { "platform", GetDevicePlatform() },
             { "last_login", FieldValue.ServerTimestamp }
         };
 
@@ -411,7 +431,8 @@ public class LoginManager : MonoBehaviour
         Dictionary<string, object> loginRecord = new Dictionary<string, object>
         {
             { "timestamp", FieldValue.ServerTimestamp },
-            { "app_version", version } // 기록 시점의 버전도 함께 기록
+            { "app_version", version },
+            { "platform", GetDevicePlatform() }
         };
 
         // 자동 생성된 문서 ID로 새 기록 추가
@@ -426,5 +447,22 @@ public class LoginManager : MonoBehaviour
                 Debug.Log($"로그인 기록 성공: {id} - {version}");
             }
         });
+    }
+    // 플랫폼 구분
+    private string GetDevicePlatform()
+    {
+        switch (Application.platform)
+        {
+            case RuntimePlatform.Android:
+                return "Android";
+            case RuntimePlatform.IPhonePlayer:
+                return "ios";
+            case RuntimePlatform.WindowsPlayer:
+            //case RuntimePlatform.OSXPlayer:
+            //case RuntimePlatform.LinuxPlayer:
+                return "PC";
+            default:
+                return "Other";
+        }
     }
 }
