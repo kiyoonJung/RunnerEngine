@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1024574262093",
+    "project_id": "multigame6-7231e",
+    "storage_bucket": "multigame6-7231e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1024574262093:android:827c5b94d0add5ca934504",
+        "android_client_info": {
+          "package_name": "com.multi6.turtleflap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBB4cy4uZxh1dggyjQjhkndGlXfFaguCF0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

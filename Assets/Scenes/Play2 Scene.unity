@@ -22268,6 +22268,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SharkObstacle
       objectReference: {fileID: 0}
+    - target: {fileID: 4408451604040263757, guid: 24806ae0ad7a23c4ea0ace6807042716, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5297553270405449248, guid: 24806ae0ad7a23c4ea0ace6807042716, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.13
@@ -22306,6 +22310,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5297553270405449248, guid: 24806ae0ad7a23c4ea0ace6807042716, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8679419438031493697, guid: 24806ae0ad7a23c4ea0ace6807042716, type: 3}
+      propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
