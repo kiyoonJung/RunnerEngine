@@ -59,8 +59,8 @@ public class SharkObstacle : MonoBehaviour
             warningSign.SetActive(true);
 
             // --- [부드러운 깜빡임 구현] ---
-            float totalDuration = 2.0f; // 총 경고 시간 (2초)
-            float blinkSpeed = 3.0f;    // 깜빡이는 속도 (높을수록 빠름)
+            float totalDuration = 3.0f; // 총 경고 시간 (3초)
+            float blinkSpeed = 5.0f;    // 깜빡이는 속도 (높을수록 빠름)
             float timer = 0f;
 
             while (timer < totalDuration)
