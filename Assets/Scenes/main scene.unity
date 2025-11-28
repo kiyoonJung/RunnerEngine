@@ -254,8 +254,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Alpha 0.1.6
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
-  m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1204,7 +1204,8 @@ MonoBehaviour:
   nicknameSettingInput: {fileID: 1652039677}
   currentAppVersion: 0.1.6
   requiredAppVersion: 0.0.0
-  downloadURL: https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing
+  PcdownloadURL: https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing
+  AnddownloadURL: https://drive.google.com/file/d/17CLsBUn4eLqBeycmUOLnkJEoqf0DLNhi/view?usp=sharing
 --- !u!1 &610818927
 GameObject:
   m_ObjectHideFlags: 0
@@ -1526,8 +1527,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
-  m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1998,8 +1999,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Login : ID\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
-  m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 21163d64419ec2e4ea663d3e65c39dbd, type: 2}
+  m_sharedMaterial: {fileID: 7613846419641818194, guid: 21163d64419ec2e4ea663d3e65c39dbd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2218,8 +2219,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD658\uC601\uD569\uB2C8\uB2E4!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
-  m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 21163d64419ec2e4ea663d3e65c39dbd, type: 2}
+  m_sharedMaterial: {fileID: 7613846419641818194, guid: 21163d64419ec2e4ea663d3e65c39dbd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2578,8 +2579,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
-  m_sharedMaterial: {fileID: 2267730186871499448, guid: 6bb2abc292ec52c41af72bb006e7684d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
